@@ -1,0 +1,87 @@
+export type ProjectCategory =
+  | 'Todos'
+  | 'Sistemas B2B'
+  | 'PWAs y E-commerce'
+  | 'Dashboards y BI'
+  | 'Finanzas y .NET'
+  | 'Experiencias Web';
+
+export type ProjectVisibility = 'publico' | 'privado' | 'interno';
+
+export type PreviewVariant =
+  | 'container'
+  | 'liftcore'
+  | 'operaciones'
+  | 'dashboard-bi'
+  | 'verum'
+  | 'bolsas-bajio'
+  | 'veo-flutter'
+  | 'pwa-veo'
+  | 'feliz';
+
+export interface ArchitectureStep {
+  label: string;
+  sublabel: string;
+  tone: 'blue' | 'emerald' | 'violet' | 'amber' | 'cyan' | 'rose';
+}
+
+export interface ProjectItem {
+  id: string;
+  repoName?: string;
+  titulo: string;
+  subtitulo: string;
+  categoria: Exclude<ProjectCategory, 'Todos'>;
+  visibilidad: ProjectVisibility;
+  estado: string;
+  periodo: string;
+  rol: string;
+  destacado?: boolean;
+  accent: 'blue' | 'emerald' | 'amber' | 'violet' | 'cyan' | 'rose';
+  preview: PreviewVariant;
+  /** Opcional: ruta en public/clips/<archivo>.mp4 cuando grabes un video real */
+  clipUrl?: string;
+  /** Resumen en 3 pilares solicitados para reclutamiento */
+  paraQuien: string;
+  problema: string;
+  comoSeResolvio: string;
+  solucionPasos: string[];
+  arquitectura: ArchitectureStep[];
+  modulos: string[];
+  stack: string[];
+  hechosVerificados: string[];
+  githubUrl?: string;
+  demoUrl?: string;
+}
+
+export interface ExperienceItem {
+  periodo: string;
+  puesto: string;
+  organizacion: string;
+  modalidad: string;
+  resumen: string;
+  logros: string[];
+  stack: string[];
+}
+
+export interface RepoArchiveItem {
+  name: string;
+  descripcion: string;
+  lenguaje: string;
+  tipo: string;
+  actualizado: string;
+  url: string;
+}
+
+export interface StackGroup {
+  grupo: string;
+  items: string[];
+}
+
+export interface GitHubRepoLive {
+  name: string;
+  stargazers_count: number;
+  language: string | null;
+  pushed_at: string;
+  html_url: string;
+  homepage: string | null;
+}

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.env*
+.vercel/
+
+# Capturas bajo confidencialidad: solo se ven en local (npm run dev)
+privado/
