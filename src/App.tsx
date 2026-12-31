@@ -33,7 +33,6 @@ const CATEGORIES: ProjectCategory[] = [
   'PWAs y E-commerce',
   'Dashboards y BI',
   'Finanzas y .NET',
-  'Experiencias Web',
 ];
 
 function formatShortDate(iso?: string): string | null {
@@ -51,7 +50,9 @@ function formatShortDate(iso?: string): string | null {
 export default function App() {
   const [dark, setDark] = useState(true);
   const [category, setCategory] = useState<ProjectCategory>('Todos');
-  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(
+    () => new URLSearchParams(window.location.search).get('caso')
+  );
   const [showArchive, setShowArchive] = useState(false);
   const [liveRepos, setLiveRepos] = useState<Record<string, GitHubRepoLive>>({});
   const [liveRepoCount, setLiveRepoCount] = useState<number>(15);
@@ -61,6 +62,14 @@ export default function App() {
     if (dark) root.classList.add('dark');
     else root.classList.remove('dark');
   }, [dark]);
+
+  // Cada caso tiene su propia liga (?caso=liftcore) para mandarla en una postulación
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (selectedId) url.searchParams.set('caso', selectedId);
+    else url.searchParams.delete('caso');
+    window.history.replaceState(null, '', url);
+  }, [selectedId]);
 
   // Graceful live GitHub hydration (falls back to static metadata if offline/rate-limited)
   useEffect(() => {
@@ -288,7 +297,7 @@ export default function App() {
                   </div>
                   <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950/70">
                     <p className="font-mono text-xl font-bold text-emerald-600 dark:text-emerald-400">
-                      97%
+                      98%
                     </p>
                     <p className="text-[11px] text-slate-500 dark:text-slate-400">
                       Cobertura backend LiftCore
@@ -296,7 +305,7 @@ export default function App() {
                   </div>
                   <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950/70">
                     <p className="font-mono text-xl font-bold text-cyan-600 dark:text-cyan-400">
-                      120+
+                      150+
                     </p>
                     <p className="text-[11px] text-slate-500 dark:text-slate-400">
                       Commits en Container B2B
@@ -343,9 +352,9 @@ export default function App() {
                 Proyectos y casos resueltos
               </h2>
               <p className="mt-1.5 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
-                Cada sistema incluye una vista previa animada (simulando su flujo real mientras agregas
-                capturas en video) y una descripción directa de <strong>para quién es</strong>,{' '}
-                <strong>qué se resolvió</strong> y <strong>cómo se resolvió</strong>.
+                Pantallas reales de cada sistema, con <strong>para quién es</strong>,{' '}
+                <strong>qué problema había</strong> y <strong>cómo lo resolví</strong>. Abre un caso
+                para ver todas las capturas y los retos técnicos.
               </p>
             </div>
           </div>
@@ -396,12 +405,7 @@ export default function App() {
                     className="block w-full p-3 pb-0 text-left cursor-pointer focus:outline-none"
                     aria-label={`Abrir caso completo de ${project.titulo}`}
                   >
-                    <ProjectPreview
-                      variant={project.preview}
-                      clipUrl={project.clipUrl}
-                      title={project.titulo}
-                      compact
-                    />
+                    <ProjectPreview project={project} />
                   </button>
 
                   {/* Content */}
@@ -476,7 +480,7 @@ export default function App() {
                         onClick={() => setSelectedId(project.id)}
                         className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 transition hover:text-blue-500 dark:text-cyan-400 dark:hover:text-cyan-300 cursor-pointer"
                       >
-                        Ver arquitectura y caso completo
+                        Ver capturas y caso completo
                         <ArrowUpRight className="h-3.5 w-3.5" />
                       </button>
 

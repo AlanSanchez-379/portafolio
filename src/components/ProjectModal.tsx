@@ -13,7 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import type { ProjectItem } from '../types';
-import { ProjectPreview } from './ProjectPreview';
+import { Galeria } from './Galeria';
 import { ArchitectureFlow } from './ArchitectureFlow';
 
 interface ProjectModalProps {
@@ -47,6 +47,9 @@ export function ProjectModal({ project, onClose, onPrev, onNext }: ProjectModalP
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
+          role="dialog"
+          aria-modal="true"
+          aria-label={project.titulo}
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-3 sm:p-6 backdrop-blur-sm no-print"
         >
           <motion.div
@@ -90,11 +93,14 @@ export function ProjectModal({ project, onClose, onPrev, onNext }: ProjectModalP
 
             {/* Body */}
             <div className="overflow-y-auto px-5 py-5 space-y-6">
-              <ProjectPreview
-                variant={project.preview}
-                clipUrl={project.clipUrl}
-                title={project.titulo}
-              />
+              <Galeria key={project.id} project={project} />
+
+              {project.equipo && (
+                <p className="text-sm text-slate-700 dark:text-slate-300">
+                  <strong className="text-slate-900 dark:text-white">Mi participación:</strong>{' '}
+                  {project.equipo}
+                </p>
+              )}
 
               {/* 3 core blocks */}
               <div className="grid gap-4 md:grid-cols-3">
@@ -123,6 +129,31 @@ export function ProjectModal({ project, onClose, onPrev, onNext }: ProjectModalP
                   </p>
                 </div>
               </div>
+
+              {project.retos && (
+                <div>
+                  <h3 className="mb-3 text-sm font-semibold text-slate-900 dark:text-white">
+                    Problemas que resolví
+                  </h3>
+                  <div className="space-y-3">
+                    {project.retos.map((r) => (
+                      <div
+                        key={r.problema}
+                        className="grid gap-2 rounded-xl border border-slate-200 p-4 text-sm leading-relaxed md:grid-cols-2 md:gap-5 dark:border-slate-800"
+                      >
+                        <p className="text-slate-700 dark:text-slate-300">
+                          <strong className="block text-rose-700 dark:text-rose-400">Problema</strong>
+                          {r.problema}
+                        </p>
+                        <p className="text-slate-700 dark:text-slate-300">
+                          <strong className="block text-emerald-700 dark:text-emerald-400">Solución</strong>
+                          {r.solucion}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {/* Architecture */}
               <div>

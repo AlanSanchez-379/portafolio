@@ -1,50 +1,102 @@
-import type { ProjectItem, RepoArchiveItem } from '../types';
+import type { Captura, ProjectItem, RepoArchiveItem } from '../types';
+
+/**
+ * Capturas de Container: solo existen en npm run dev (carpeta privado/, fuera de Git).
+ * El contrato pide confidencialidad; no moverlas a public/ sin permiso por escrito.
+ */
+const CAPTURAS_CONTAINER: Captura[] | undefined = import.meta.env.DEV
+  ? [
+      { src: '/privado/container/inicio.webp', titulo: 'Tablero operativo' },
+      { src: '/privado/container/pedidos.webp', titulo: 'Pedidos y su estado' },
+      { src: '/privado/container/cotizaciones.webp', titulo: 'Cotizaciones y contrapropuestas' },
+      { src: '/privado/container/cartera.webp', titulo: 'Cartera y cobranza' },
+      { src: '/privado/container/catalogo.webp', titulo: 'Catálogo' },
+    ]
+  : undefined;
 
 export const PROYECTOS: ProjectItem[] = [
   {
-    id: 'container-trading',
-    titulo: 'Container Trading Co.',
-    subtitulo: 'Plataforma B2B multiempresa de cotizaciones, pedidos y cartera',
-    categoria: 'Sistemas B2B',
-    visibilidad: 'privado',
-    estado: 'En desarrollo activo',
-    periodo: 'Nov 2026 – Hoy',
-    rol: 'Desarrollador principal',
+    id: 'bolsas-bajio',
+    repoName: 'BolsasMochilasyArtesaniasBajio',
+    titulo: 'Bolsas, Mochilas y Artesanías Bajío',
+    subtitulo: 'PWA e-commerce para venta al mayoreo y menudeo',
+    categoria: 'PWAs y E-commerce',
+    visibilidad: 'publico',
+    estado: 'En producción',
+    periodo: 'Ago 2026 – Hoy',
+    rol: 'Desarrollador full-stack',
     destacado: true,
-    accent: 'cyan',
-    preview: 'container',
+    accent: 'rose',
+    capturas: [
+      { src: '/capturas/bolsas/inicio.webp', titulo: 'Portada de la tienda' },
+      { src: '/capturas/bolsas/catalogo.webp', titulo: 'Catálogo con precio de menudeo y mayoreo' },
+      { src: '/capturas/bolsas/producto.webp', titulo: 'Detalle del producto con niveles de precio' },
+      { src: '/capturas/bolsas/movil-inicio.webp', titulo: 'Portada en el celular', movil: true },
+      { src: '/capturas/bolsas/movil-producto.webp', titulo: 'Producto en el celular', movil: true },
+    ],
+    notaCapturas: 'Tomadas del sitio público en producción',
+    equipo:
+      'Hecho en equipo con Israel González. Yo hice 31 de los 41 commits: pagos con Stripe, envíos, reglas de mayoreo, venta local con PIN y seguridad.',
+    retos: [
+      {
+        problema:
+          'Con el PIN de empleado se podían usar funciones de administrador llamando directo a la API: el rol solo se revisaba en pantalla.',
+        solucion:
+          'Pasé la validación al servidor en todos los endpoints de administración y lo comprobé en vivo: el empleado recibe 403 y sigue pudiendo vender.',
+      },
+      {
+        problema:
+          'La paquetería no cotiza envíos fuera de México y el cliente se quedaba sin total.',
+        solucion:
+          'El checkout espera la cotización de la dueña, consulta cada 8 segundos y actualiza solo el total y las instrucciones de pago.',
+      },
+      {
+        problema:
+          'El mayoreo combinaba piezas de líneas distintas y el precio salía mal.',
+        solucion:
+          'La regla ahora cuenta solo piezas de la misma línea, igual en la tienda y en el punto de venta.',
+      },
+      {
+        problema:
+          'El catálogo hacía una consulta extra a la base por cada producto (N+1).',
+        solucion:
+          'Carga de categorías en bloque con SQLAlchemy.',
+      },
+    ],
     paraQuien:
-      'Operación comercial B2B y sus clientes empresariales que requieren un portal privado para cotizar, dar seguimiento a pedidos y consultar facturación.',
+      'Comercios y fabricantes regionales que venden artesanías, bolsas y mochilas tanto por pieza (menudeo) como por volumen (mayoreo).',
     problema:
-      'Las cotizaciones, contrapropuestas, estatus de pedidos y pagos por parcialidades necesitaban control centralizado y aislamiento estricto para que ninguna empresa vea datos de otra.',
+      'Vender en dos esquemas de precio desde un catálogo en papel o mensajes sueltos genera errores en totales, descontrol de pedidos y fricción al comprar desde el celular.',
     comoSeResolvio:
-      'Construí una aplicación multiempresa donde toda la autorización y las reglas de negocio viven en PostgreSQL (Row Level Security + funciones SQL), respaldadas por pruebas de aislamiento en CI.',
+      'Armé una PWA ligera (JavaScript vanilla + ES Modules + Tailwind CLI) conectada a una API REST en Flask sobre PostgreSQL/Supabase, con pagos en línea por Stripe, cotización de envíos con Skydropx y punto de venta para el local.',
     solucionPasos: [
-      'Catálogo digital y portal independiente para cada empresa cliente.',
-      'Cotizador con generación de PDF, historial de versiones y flujo de contrapropuesta.',
-      'Seguimiento de pedidos, facturación por parcialidades y control de cartera.',
-      'Seguridad resuelta desde la base de datos con políticas RLS y pruebas SQL automatizadas.',
+      'Backend modular con Flask Blueprints: catalog, auth, cart, checkout, orders, admin y pos_access.',
+      'Modelado con Flask-SQLAlchemy y migraciones controladas vía Flask-Migrate.',
+      'Frontend rápido sin bundler pesado que consume la API mediante fetch.',
+      'Persistencia y almacenamiento de imágenes en Supabase con script de datos de prueba (seed.py).',
     ],
     arquitectura: [
-      { label: 'Portal Cliente / Admin', sublabel: 'Next.js + Zod', tone: 'cyan' },
-      { label: 'Capa de Negocio', sublabel: 'Funciones SQL', tone: 'blue' },
-      { label: 'Aislamiento', sublabel: 'Postgres RLS', tone: 'emerald' },
-      { label: 'CI & Pruebas', sublabel: 'Tests SQL multiempresa', tone: 'violet' },
+      { label: 'Frontend PWA', sublabel: 'JS ES Modules + Tailwind', tone: 'rose' },
+      { label: 'API REST Flask', sublabel: '7 Blueprints', tone: 'blue' },
+      { label: 'ORM & Migraciones', sublabel: 'SQLAlchemy + Migrate', tone: 'amber' },
+      { label: 'Base y Storage', sublabel: 'Supabase Postgres', tone: 'emerald' },
     ],
     modulos: [
-      'Catálogo B2B',
-      'Cotizador PDF versionado',
-      'Contrapropuestas',
-      'Rastreo de pedidos',
-      'Facturas por parcialidades',
-      'Cartera y portal cliente',
+      'Catálogo mayoreo/menudeo',
+      'Carrito y checkout',
+      'Pedidos',
+      'Panel admin',
+      'Acceso POS',
+      'Pagos y envíos',
     ],
-    stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Supabase', 'Zod', 'CI'],
+    stack: ['Python', 'Flask', 'Supabase', 'Stripe', 'Skydropx', 'Tailwind CSS', 'PWA'],
     hechosVerificados: [
-      'Más de 120 commits registrados en el repositorio privado del cliente.',
-      'Autorización centralizada en PostgreSQL mediante Row Level Security (RLS).',
-      'Pruebas SQL de aislamiento entre empresas integradas en CI.',
+      '7 Blueprints creados en backend/app/blueprints incluyendo pos_access.',
+      'Documentación clara de arranque, migraciones y variables de entorno en README.',
+      'Tienda en línea en bolsasdelbajio.com, con pagos y envíos reales.',
     ],
+    githubUrl: 'https://github.com/AlanSanchez-379/BolsasMochilasyArtesaniasBajio',
+    demoUrl: 'https://bolsasdelbajio.com',
   },
   {
     id: 'liftcore',
@@ -57,7 +109,41 @@ export const PROYECTOS: ProjectItem[] = [
     rol: 'Creador y desarrollador full-stack',
     destacado: true,
     accent: 'emerald',
-    preview: 'liftcore',
+    capturas: [
+      { src: '/capturas/liftcore/panel.webp', titulo: 'Panel del coach: alertas, citas y check-ins' },
+      { src: '/capturas/liftcore/ficha.webp', titulo: 'Ficha del alumno con restricciones médicas' },
+      { src: '/capturas/liftcore/nutricion.webp', titulo: 'Planes nutricionales' },
+      { src: '/capturas/liftcore/agenda.webp', titulo: 'Agenda de citas' },
+      { src: '/capturas/liftcore/movil-progreso.webp', titulo: 'Progreso del alumno en el celular', movil: true },
+      { src: '/capturas/liftcore/movil-rutina.webp', titulo: 'Rutina del alumno en el celular', movil: true },
+    ],
+    notaCapturas: 'Pantallas reales con datos ficticios',
+    retos: [
+      {
+        problema:
+          'Desarrollar y probar sin depender de internet ni tocar datos de salud reales.',
+        solucion:
+          'Un Supabase falso en memoria. Con él corren 500 pruebas en unos segundos y se puede enseñar el sistema completo sin conexión.',
+      },
+      {
+        problema:
+          'Si Supabase se cae, la pantalla se quedaba esperando sin explicar nada.',
+        solucion:
+          'Tiempo límite de 15 segundos y respuesta 503 clara, separando un corte del servicio de un error de contraseña.',
+      },
+      {
+        problema:
+          'Se guardan datos sensibles: peso, lesiones y fotos de progreso.',
+        solucion:
+          'Permisos por rol y por dueño en cada ruta, RLS como segunda barrera, fotos con ligas firmadas, consentimiento con versión y bitácora de accesos.',
+      },
+      {
+        problema:
+          'El coach no alcanza a revisar a todos sus alumnos cada semana.',
+        solucion:
+          'Un motor de 12 reglas detecta dolor reportado, un peso que va contra el objetivo o dos semanas sin check-in, y levanta la alerta con una recomendación.',
+      },
+    ],
     paraQuien:
       'Entrenadores personales y coaches que gestionan múltiples alumnos y necesitan llevar rutinas, nutrición y evolución física en un solo lugar.',
     problema:
@@ -86,57 +172,132 @@ export const PROYECTOS: ProjectItem[] = [
     ],
     stack: ['Python', 'Flask', 'Supabase', 'Tailwind CSS', 'pytest', 'Playwright'],
     hechosVerificados: [
-      '381 pruebas automatizadas de backend con 97 % de cobertura.',
+      '500 pruebas automatizadas de backend con 98 % de cobertura.',
       'Recorridos de usuario verificados en navegador con Playwright.',
       'Repaso de seguridad alineado a OWASP Top 10.',
     ],
   },
   {
-    id: 'dashboard-gerencia-operaciones',
-    repoName: 'DashboardGerenciaOperaciones',
-    titulo: 'Dashboard de Gerencia de Operaciones',
-    subtitulo: 'Panel de Business Intelligence descentralizado sobre Google Sheets',
-    categoria: 'Dashboards y BI',
-    visibilidad: 'publico',
-    estado: 'Publicado en Vercel',
-    periodo: 'Ago 2026',
-    rol: 'Desarrollador full-stack',
+    id: 'container-trading',
+    titulo: 'Container Trading Co.',
+    subtitulo: 'Plataforma B2B multiempresa de cotizaciones, pedidos y cartera',
+    categoria: 'Sistemas B2B',
+    visibilidad: 'privado',
+    estado: 'En desarrollo activo',
+    periodo: 'Nov 2026 – Hoy',
+    rol: 'Desarrollador principal',
     destacado: true,
-    accent: 'amber',
-    preview: 'dashboard-bi',
+    accent: 'cyan',
+    capturas: CAPTURAS_CONTAINER,
+    notaCapturas: 'Proyecto confidencial: las pantallas se muestran en entrevista',
+    retos: [
+      {
+        problema:
+          'Muchos clientes entran al mismo portal y ninguno debe ver datos de otro, aunque alguien olvide un filtro en el código.',
+        solucion:
+          'La autorización vive en PostgreSQL: políticas RLS y funciones de negocio que validan sesión, empresa y reglas. Pruebas SQL en CI intentan cruzar datos entre cuentas y fallan si lo logran.',
+      },
+      {
+        problema:
+          'En una negociación hay varias versiones de la misma cotización y se pierde cuál es la vigente.',
+        solucion:
+          'Versiones inmutables: cada contrapropuesta genera una versión nueva y solo se puede aceptar la vigente.',
+      },
+    ],
     paraQuien:
-      'Gerencias y equipos de operaciones que administran planes de trabajo en distintas hojas de cálculo de Google Drive y necesitan visibilidad consolidada.',
+      'Operación comercial B2B y sus clientes empresariales que requieren un portal privado para cotizar, dar seguimiento a pedidos y consultar facturación.',
     problema:
-      'Consolidar indicadores de varios planes separados obligaba a cruzar archivos a mano, requería permisos cruzados delicados y retrasaba la toma de decisiones.',
+      'Las cotizaciones, contrapropuestas, estatus de pedidos y pagos por parcialidades necesitaban control centralizado y aislamiento estricto para que ninguna empresa vea datos de otra.',
     comoSeResolvio:
-      'Diseñé una arquitectura descentralizada: cada Google Sheet tiene su propio script JSON (Google Apps Script) y un frontend estático ligero en Vercel consulta las fuentes y consolida los KPIs en el navegador.',
+      'Construí una aplicación multiempresa donde toda la autorización y las reglas de negocio viven en PostgreSQL (Row Level Security + funciones SQL), respaldadas por pruebas de aislamiento en CI.',
     solucionPasos: [
-      'Cada plan conserva su propia hoja y su Web App en Apps Script (`Code.gs`).',
-      'El frontend hace `fetch` paralelo a las 4 URLs y unifica métricas en tiempo real.',
-      'Sin permisos cruzados entre hojas y tolerante a fallos: si una falla, las demás siguen.',
-      'Incluye herramienta `test-urls.html` para validar endpoints antes de publicar.',
+      'Catálogo digital y portal independiente para cada empresa cliente.',
+      'Cotizador con generación de PDF, historial de versiones y flujo de contrapropuesta.',
+      'Seguimiento de pedidos, facturación por parcialidades y control de cartera.',
+      'Seguridad resuelta desde la base de datos con políticas RLS y pruebas SQL automatizadas.',
     ],
     arquitectura: [
-      { label: 'Google Sheets (x4)', sublabel: 'Hojas independientes', tone: 'emerald' },
-      { label: 'Apps Script Web App', sublabel: 'Code.gs → JSON', tone: 'amber' },
-      { label: 'Dashboard Estático', sublabel: 'JS Vanilla + CSS', tone: 'blue' },
-      { label: 'Despliegue', sublabel: 'Vercel', tone: 'violet' },
+      { label: 'Portal Cliente / Admin', sublabel: 'Next.js + Zod', tone: 'cyan' },
+      { label: 'Capa de Negocio', sublabel: 'Funciones SQL', tone: 'blue' },
+      { label: 'Aislamiento', sublabel: 'Postgres RLS', tone: 'emerald' },
+      { label: 'CI & Pruebas', sublabel: 'Tests SQL multiempresa', tone: 'violet' },
     ],
     modulos: [
-      'KPIs consolidados',
-      '4 conectores JSON',
-      'Formateo y escape seguro',
-      'Verificador de URLs',
-      'Blueprint técnico',
+      'Catálogo B2B',
+      'Cotizador PDF versionado',
+      'Contrapropuestas',
+      'Rastreo de pedidos',
+      'Facturas por parcialidades',
+      'Cartera y portal cliente',
     ],
-    stack: ['JavaScript', 'Google Apps Script', 'Google Sheets', 'HTML/CSS', 'Vercel'],
+    stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Supabase', 'Zod', 'CI'],
     hechosVerificados: [
-      'Arquitectura descentralizada documentada en `docs/BLUEPRINT.md`.',
-      'Zero build: frontend estático desplegado en Vercel.',
-      'Código abierto disponible en GitHub y demo pública en vivo.',
+      'Más de 150 commits propios registrados en el repositorio privado del cliente.',
+      'Autorización centralizada en PostgreSQL mediante Row Level Security (RLS).',
+      'Pruebas SQL de aislamiento entre empresas integradas en CI.',
     ],
-    githubUrl: 'https://github.com/AlanSanchez-379/DashboardGerenciaOperaciones',
-    demoUrl: 'https://dashboard-gerencia-operaciones.vercel.app',
+  },
+  {
+    id: 'tickets-operaciones',
+    titulo: 'Plataforma de Tickets Multi-departamento',
+    subtitulo: 'Solicitudes de flotilla y de capital humano con acceso por QR',
+    categoria: 'Dashboards y BI',
+    visibilidad: 'interno',
+    estado: 'Trabajo interno concluido',
+    periodo: 'Ago – Sep 2026',
+    rol: 'Desarrollador en área de operaciones',
+    destacado: true,
+    accent: 'blue',
+    capturas: [
+      { src: '/capturas/tickets/panel.webp', titulo: 'Tablero: pendientes, alertas e incidentes' },
+      { src: '/capturas/tickets/kanban.webp', titulo: 'Tickets en kanban por estado' },
+      { src: '/capturas/tickets/inventario.webp', titulo: 'Inventario de unidades con QR' },
+    ],
+    notaCapturas: 'Pantallas reales con datos ficticios y sin la marca de la empresa',
+    retos: [
+      {
+        problema:
+          'El tablero se trababa en teléfonos y laptops viejos de la empresa.',
+        solucion:
+          'Tailwind se compilaba en el navegador con cada cambio. Lo reemplacé por un CSS ya compilado de unos 28 KB.',
+      },
+      {
+        problema:
+          'Dos departamentos compartían la misma sesión y se podía cargar el panel equivocado.',
+        solucion:
+          'Cada pantalla verifica a qué departamento pertenece la sesión y cierra la ajena antes de mostrar datos.',
+      },
+      {
+        problema:
+          'Los formularios son públicos, sin contraseña, y su texto llega al panel del administrador.',
+        solucion:
+          'Todo el texto externo se escapa antes de mostrarse y los campos obligatorios se validan también en el servidor.',
+      },
+    ],
+    paraQuien:
+      'Colaboradores que piden un vehículo, reportan una falla o hacen una solicitud a capital humano, y los administradores que les dan seguimiento.',
+    problema:
+      'Las solicitudes y los reportes de la flotilla no tenían un solo lugar donde registrarse, clasificarse y medirse.',
+    comoSeResolvio:
+      'Una API en Flask con Supabase donde cada departamento es un sistema aislado, con su propio panel, PIN y tipos de solicitud. El personal entra con un código QR.',
+    solucionPasos: [
+      'Primera versión con lectura de QR por vehículo y registro en Google Sheets.',
+      'Segunda versión multi-departamento con Flask y Supabase.',
+      'Kanban, historial por vehículo, alertas de servicio y exportación a Excel.',
+      'Administrador global para ver todos los departamentos y dar de alta nuevos.',
+    ],
+    arquitectura: [
+      { label: 'Formularios públicos', sublabel: 'Acceso por QR', tone: 'cyan' },
+      { label: 'Paneles', sublabel: 'JavaScript + Chart.js', tone: 'blue' },
+      { label: 'API', sublabel: 'Flask por departamento', tone: 'amber' },
+      { label: 'Datos', sublabel: 'Supabase + RLS', tone: 'emerald' },
+    ],
+    modulos: ['Tickets', 'Inventario', 'Servicios', 'Siniestros', 'Reportes', 'Administrador global'],
+    stack: ['Python', 'Flask', 'Supabase', 'JavaScript', 'Chart.js', 'Tailwind CSS'],
+    hechosVerificados: [
+      'Dos sistemas sobre el mismo backend: flotilla y capital humano.',
+      'Evolucionó de una versión con Google Sheets a una con base de datos.',
+    ],
   },
   {
     id: 'verum',
@@ -150,13 +311,41 @@ export const PROYECTOS: ProjectItem[] = [
     rol: 'Desarrollador backend y full-stack',
     destacado: true,
     accent: 'violet',
-    preview: 'verum',
+    capturas: [
+      { src: '/capturas/verum/inicio.webp', titulo: 'Inicio: cuánto tienes y cuánto puedes gastar' },
+      { src: '/capturas/verum/cuentas.webp', titulo: 'Cuentas propias separadas del crédito' },
+      { src: '/capturas/verum/metas.webp', titulo: 'Metas de ahorro' },
+      { src: '/capturas/verum/simulacion.webp', titulo: 'Simulador «¿Qué pasa si…?»' },
+      { src: '/capturas/verum/movil-inicio.webp', titulo: 'Inicio en el celular', movil: true },
+      { src: '/capturas/verum/movil-metas.webp', titulo: 'Metas en el celular', movil: true },
+    ],
+    notaCapturas: 'Pantallas reales con datos ficticios',
+    retos: [
+      {
+        problema:
+          'Una venta a crédito inflaba la utilidad antes de cobrarse.',
+        solucion:
+          'La venta se marca como crédito, pasa a cuentas por cobrar y solo cuenta como dinero al registrar el cobro.',
+      },
+      {
+        problema:
+          'Se podían registrar gastos mayores al saldo de la cuenta.',
+        solucion:
+          'La regla vive en la capa de aplicación: el gasto se bloquea si la cuenta no tiene saldo suficiente.',
+      },
+      {
+        problema:
+          'Los errores internos de la base de datos llegaban a la pantalla de acceso.',
+        solucion:
+          'Mensajes propios para el usuario, protección CSRF en las peticiones JSON y encabezados de seguridad estrictos.',
+      },
+    ],
     paraQuien:
       'Personas y pequeños emprendedores que desean controlar tanto sus finanzas personales como las operaciones financieras de un negocio en una misma herramienta.',
     problema:
       'Mezclar gastos personales con ventas, costos, cuentas por cobrar y deudas de un negocio complica saber cuánto dinero realmente se gana y cuánto se debe.',
     comoSeResolvio:
-      'Estructuré una solución en .NET 9 separada en capas (`Domain`, `Application`, `Infrastructure`, `Shared`, `Web` y `Tests`), modelando 20 entidades de dominio claras para finanzas personales y empresariales.',
+      'Estructuré una solución en .NET 9 separada en capas (Domain, Application, Infrastructure, Shared, Web y Tests), modelando 20 entidades de dominio claras para finanzas personales y empresariales.',
     solucionPasos: [
       'Separación estricta de dominio, casos de uso, infraestructura y capa web.',
       'Entidades para cuentas, ingresos, egresos, créditos, deudas, metas e inversiones.',
@@ -179,138 +368,75 @@ export const PROYECTOS: ProjectItem[] = [
     ],
     stack: ['C#', '.NET 9', 'Clean Architecture', 'ASP.NET Core', 'Pruebas unitarias'],
     hechosVerificados: [
-      'Solución multi-proyecto con 6 módulos (`Domain`, `Application`, `Infrastructure`, `Shared`, `Web`, `Tests`).',
-      '20 entidades de dominio verificadas en `Verum.Domain/Entities`.',
-      'Flujo de integración continua configurado en `.github/`.',
+      'Solución multi-proyecto con 6 módulos (Domain, Application, Infrastructure, Shared, Web, Tests).',
+      '20 entidades de dominio y 27 pruebas automatizadas en verde.',
+      'Flujo de integración continua configurado en .github/.',
     ],
     githubUrl: 'https://github.com/AlanSanchez-379/VERUM',
   },
   {
-    id: 'bolsas-bajio',
-    repoName: 'BolsasMochilasyArtesaniasBajio',
-    titulo: 'Bolsas, Mochilas y Artesanías Bajío',
-    subtitulo: 'PWA e-commerce para venta al mayoreo y menudeo',
-    categoria: 'PWAs y E-commerce',
+    id: 'dashboard-gerencia-operaciones',
+    repoName: 'DashboardGerenciaOperaciones',
+    titulo: 'Dashboard de Gerencia de Operaciones',
+    subtitulo: 'Panel de Business Intelligence descentralizado sobre Google Sheets',
+    categoria: 'Dashboards y BI',
     visibilidad: 'publico',
-    estado: 'En desarrollo activo',
-    periodo: 'Dic 2026',
+    estado: 'Código público',
+    periodo: 'Ago 2026',
     rol: 'Desarrollador full-stack',
     destacado: true,
-    accent: 'rose',
-    preview: 'bolsas-bajio',
-    paraQuien:
-      'Comercios y fabricantes regionales que venden artesanías, bolsas y mochilas tanto por pieza (menudeo) como por volumen (mayoreo).',
-    problema:
-      'Vender en dos esquemas de precio desde un catálogo en papel o mensajes sueltos genera errores en totales, descontrol de pedidos y fricción al comprar desde el celular.',
-    comoSeResolvio:
-      'Armé una PWA ligera (JavaScript vanilla + ES Modules + Tailwind CLI) conectada a una API REST en Flask estructurada por Blueprints sobre PostgreSQL/Supabase, contemplando incluso acceso tipo punto de venta (`pos_access`).',
-    solucionPasos: [
-      'Backend modular con Flask Blueprints: `catalog`, `auth`, `cart`, `checkout`, `orders`, `admin` y `pos_access`.',
-      'Modelado con Flask-SQLAlchemy y migraciones controladas vía Flask-Migrate.',
-      'Frontend rápido sin bundler pesado que consume la API mediante `fetch`.',
-      'Persistencia y almacenamiento de imágenes en Supabase con script de datos de prueba (`seed.py`).',
-    ],
-    arquitectura: [
-      { label: 'Frontend PWA', sublabel: 'JS ES Modules + Tailwind', tone: 'rose' },
-      { label: 'API REST Flask', sublabel: '7 Blueprints', tone: 'blue' },
-      { label: 'ORM & Migraciones', sublabel: 'SQLAlchemy + Migrate', tone: 'amber' },
-      { label: 'Base y Storage', sublabel: 'Supabase Postgres', tone: 'emerald' },
-    ],
-    modulos: [
-      'Catálogo mayoreo/menudeo',
-      'Carrito y checkout',
-      'Pedidos',
-      'Panel admin',
-      'Acceso POS',
-      'Autenticación (en curso)',
-    ],
-    stack: ['Python', 'Flask', 'Supabase', 'PostgreSQL', 'Tailwind CSS', 'JavaScript', 'PWA'],
-    hechosVerificados: [
-      '7 Blueprints creados en `backend/app/blueprints` incluyendo `pos_access`.',
-      'Documentación clara de arranque, migraciones y variables de entorno en README.',
-      'Módulo `auth` marcado transparentemente como pendiente de implementar.',
-    ],
-    githubUrl: 'https://github.com/AlanSanchez-379/BolsasMochilasyArtesaniasBajio',
-  },
-  {
-    id: 'herramientas-operaciones',
-    titulo: 'Suite de Herramientas de Operaciones',
-    subtitulo: 'Automatización de seguimiento y reportes operativos internos',
-    categoria: 'Dashboards y BI',
-    visibilidad: 'interno',
-    estado: 'Proyecto interno concluido',
-    periodo: 'Jun – Dic 2026',
-    rol: 'Desarrollador en área de operaciones',
     accent: 'amber',
-    preview: 'operaciones',
+    capturas: [
+      { src: '/capturas/dashboard/resumen.webp', titulo: 'Resumen de todos los planes de trabajo' },
+      { src: '/capturas/dashboard/detalle.webp', titulo: 'Detalle de un plan con sus próximos hitos' },
+    ],
+    notaCapturas: 'Pantallas reales con datos ficticios',
+    retos: [
+      {
+        problema:
+          'Si una de las hojas de cálculo fallaba, se podía caer todo el tablero.',
+        solucion:
+          'Las fuentes se consultan en paralelo con reintentos. La que falla se avisa y las demás se muestran.',
+      },
+      {
+        problema:
+          'Agregar un plan nuevo obligaba a cambiar el código.',
+        solucion:
+          'Un registro central dice qué planes existen. Se agregan u ocultan desde la pantalla.',
+      },
+    ],
     paraQuien:
-      'Equipos operativos internos que necesitan dar seguimiento semanal a planes de trabajo, metas e indicadores sin depender de software costoso.',
+      'Gerencias y equipos de operaciones que administran planes de trabajo en distintas hojas de cálculo de Google Drive y necesitan visibilidad consolidada.',
     problema:
-      'El reporte de avances vivía disperso en hojas de cálculo manuales, consumiendo tiempo en copiar datos y generando desfases al revisar indicadores.',
+      'Consolidar indicadores de varios planes separados obligaba a cruzar archivos a mano, requería permisos cruzados delicados y retrasaba la toma de decisiones.',
     comoSeResolvio:
-      'Creé automatizaciones y vistas web ligeras sobre el ecosistema de Google Workspace que conectan directamente las hojas del equipo con tableros de KPIs en tiempo real.',
+      'Diseñé una arquitectura descentralizada: cada Google Sheet tiene su propio script JSON (Google Apps Script) y un frontend estático ligero en Vercel consulta las fuentes y consolida los KPIs en el navegador.',
     solucionPasos: [
-      'Mapeo de flujos operativos y estandarización de hojas de trabajo.',
-      'Scripts de automatización en Google Apps Script para extraer y validar avances.',
-      'Paneles en tiempo real para seguimiento de objetivos y cuellos de botella.',
+      'Cada plan conserva su propia hoja y su Web App en Apps Script (Code.gs).',
+      'El frontend consulta en paralelo las 4 fuentes y unifica métricas en tiempo real.',
+      'Sin permisos cruzados entre hojas y tolerante a fallos: si una falla, las demás siguen.',
+      'Incluye herramienta test-urls.html para validar endpoints antes de publicar.',
     ],
     arquitectura: [
-      { label: 'Hojas operativas', sublabel: 'Google Sheets', tone: 'emerald' },
-      { label: 'Automatización', sublabel: 'Apps Script', tone: 'amber' },
-      { label: 'Reportes KPI', sublabel: 'JavaScript en vivo', tone: 'blue' },
+      { label: 'Google Sheets (x4)', sublabel: 'Hojas independientes', tone: 'emerald' },
+      { label: 'Apps Script Web App', sublabel: 'Code.gs → JSON', tone: 'amber' },
+      { label: 'Dashboard Estático', sublabel: 'JS Vanilla + CSS', tone: 'blue' },
+      { label: 'Despliegue', sublabel: 'Vercel', tone: 'violet' },
     ],
     modulos: [
-      'Seguimiento de planes',
-      'Automatización de reportes',
-      'Tableros KPI',
+      'KPIs consolidados',
+      '4 conectores JSON',
+      'Formateo y escape seguro',
+      'Verificador de URLs',
+      'Blueprint técnico',
     ],
-    stack: ['JavaScript', 'Google Apps Script', 'Google Sheets'],
+    stack: ['JavaScript', 'Google Apps Script', 'Google Sheets', 'HTML/CSS', 'Vercel'],
     hechosVerificados: [
-      'Trabajo interno real desempeñado de junio a diciembre de 2026.',
-      'Sirvió de base arquitectónica para el proyecto público DashboardGerenciaOperaciones.',
+      'Arquitectura descentralizada documentada en docs/BLUEPRINT.md.',
+      'Frontend estático, sin paso de compilación.',
+      'Código abierto disponible en GitHub.',
     ],
-  },
-  {
-    id: 'veo-flutter',
-    repoName: 'veoFlutter',
-    titulo: 'Veo Flutter — App Móvil / PWA de E-commerce',
-    subtitulo: 'Cliente multiplataforma en Flutter conectado a API en Flask',
-    categoria: 'PWAs y E-commerce',
-    visibilidad: 'publico',
-    estado: 'Repositorio público',
-    periodo: 'Ene 2026',
-    rol: 'Desarrollador móvil y backend',
-    accent: 'blue',
-    preview: 'veo-flutter',
-    paraQuien:
-      'Clientes de una tienda que prefieren explorar productos, hacer checkout y rastrear envíos desde una experiencia móvil nativa o instalable.',
-    problema:
-      'Ofrecer una experiencia de compra ágil en celular con manejo limpio de estado, modelos de pedido y seguimiento de envíos consumiendo una API central.',
-    comoSeResolvio:
-      'Separé la aplicación en un frontend Flutter estructurado por `models`, `providers`, `services`, `screens` y `widgets`, y un backend independiente en Flask.',
-    solucionPasos: [
-      'Modelos tipados en Dart: `product`, `user`, `item_checkout`, `pedido` y `envio`.',
-      'Gestión de estado mediante `providers` y comunicación desacoplada en `services`.',
-      'Backend REST en Flask listo para servir catálogo, pedidos y seguimiento.',
-    ],
-    arquitectura: [
-      { label: 'App Flutter', sublabel: 'Screens + Providers', tone: 'cyan' },
-      { label: 'Servicios HTTP', sublabel: 'Models Dart tipados', tone: 'blue' },
-      { label: 'Flask Backend', sublabel: 'API REST', tone: 'emerald' },
-    ],
-    modulos: [
-      'Catálogo de productos',
-      'Checkout',
-      'Pedidos',
-      'Seguimiento de envíos',
-      'Usuarios',
-    ],
-    stack: ['Flutter', 'Dart', 'Python', 'Flask', 'PWA'],
-    hechosVerificados: [
-      'Estructura modular verificada en `flutter_frontend/lib` y `flask_backend/app`.',
-      'Evolución móvil del ecosistema e-commerce Veo.',
-    ],
-    githubUrl: 'https://github.com/AlanSanchez-379/veoFlutter',
+    githubUrl: 'https://github.com/AlanSanchez-379/DashboardGerenciaOperaciones',
   },
   {
     id: 'pwa-veo',
@@ -323,7 +449,7 @@ export const PROYECTOS: ProjectItem[] = [
     periodo: 'Dic 2025',
     rol: 'Desarrollador full-stack',
     accent: 'blue',
-    preview: 'pwa-veo',
+    equipo: 'Proyecto universitario. La planeación inicial se hizo en equipo en el repositorio Veo.',
     paraQuien:
       'Negocio comercial (empresa Veo) que requería tanto tienda en línea para clientes como control administrativo de inventario, reseñas y ventas.',
     problema:
@@ -350,55 +476,52 @@ export const PROYECTOS: ProjectItem[] = [
     ],
     stack: ['Angular', 'TypeScript', 'Python', 'Flask', 'TiDB / SQL'],
     hechosVerificados: [
-      '11 módulos de rutas verificados en `back/routes/` (`auth`, `cart`, `catalog`, `checkout`, `customer`, `dashboard`, `orders`, `product`, `review`, `sales`, `stock`).',
-      'Frontend Angular separado en `front/`.',
+      '11 módulos de rutas verificados en back/routes/ (auth, cart, catalog, checkout, customer, dashboard, orders, product, review, sales, stock).',
+      'Frontend Angular separado en front/.',
     ],
     githubUrl: 'https://github.com/AlanSanchez-379/PwaVeo',
   },
   {
-    id: 'feliz-cumpleanos',
-    repoName: 'feliz-cumpleanos',
-    titulo: 'Experiencia Web Narrativa Interactiva',
-    subtitulo: 'Recorrido mobile-first de 8 escenas con Canvas, audio y micrófono',
-    categoria: 'Experiencias Web',
+    id: 'veo-flutter',
+    repoName: 'veoFlutter',
+    titulo: 'Veo Flutter — App Móvil / PWA de E-commerce',
+    subtitulo: 'Cliente multiplataforma en Flutter conectado a API en Flask',
+    categoria: 'PWAs y E-commerce',
     visibilidad: 'publico',
-    estado: 'En vivo en Vercel',
-    periodo: 'Dic 2026',
-    rol: 'Diseño e implementación frontend',
-    accent: 'violet',
-    preview: 'feliz',
+    estado: 'Repositorio público',
+    periodo: 'Ene 2026',
+    rol: 'Desarrollador móvil y backend',
+    accent: 'blue',
+    equipo: 'Proyecto universitario.',
     paraQuien:
-      'Proyecto creativo personal que demuestra dominio de UI narrativa, animación sin frameworks, optimización móvil (iOS safe areas) y APIs del navegador.',
+      'Clientes de una tienda que prefieren explorar productos, hacer checkout y rastrear envíos desde una experiencia móvil nativa o instalable.',
     problema:
-      'Crear una experiencia fluida en iPhone y escritorio con múltiples escenas, audio sin cortes, partículas y controles táctiles sin depender de librerías pesadas.',
+      'Ofrecer una experiencia de compra ágil en celular con manejo limpio de estado, modelos de pedido y seguimiento de envíos consumiendo una API central.',
     comoSeResolvio:
-      'Programé un motor de 8 escenas en HTML/CSS/JS puro con archivo de configuración centralizado (`js/config.js`), Canvas para efectos visuales, audio AAC optimizado para iOS y detección de soplido al micrófono.',
+      'Separé la aplicación en un frontend Flutter estructurado por models, providers, services, screens y widgets, y un backend independiente en Flask.',
     solucionPasos: [
-      'Motor de 8 escenas con transiciones suaves y navegación discreta.',
-      'Interacción con micrófono del celular, Canvas de linternas/estrellas y gestos swipe.',
-      'Fuentes `.woff2` locales y 7 audios en `.m4a` optimizados para compatibilidad nativa en Safari/iOS.',
-      'Todo el contenido editable desde un solo archivo `config.js`.',
+      'Modelos tipados en Dart: product, user, item_checkout, pedido y envio.',
+      'Gestión de estado mediante providers y comunicación desacoplada en services.',
+      'Backend REST en Flask listo para servir catálogo, pedidos y seguimiento.',
     ],
     arquitectura: [
-      { label: 'Configuración', sublabel: 'js/config.js', tone: 'violet' },
-      { label: 'Motor de Escenas', sublabel: 'JS Vanilla + Canvas', tone: 'cyan' },
-      { label: 'APIs Navegador', sublabel: 'Audio AAC + Micrófono', tone: 'rose' },
-      { label: 'Deploy', sublabel: 'Vercel', tone: 'emerald' },
+      { label: 'App Flutter', sublabel: 'Screens + Providers', tone: 'cyan' },
+      { label: 'Servicios HTTP', sublabel: 'Models Dart tipados', tone: 'blue' },
+      { label: 'Flask Backend', sublabel: 'API REST', tone: 'emerald' },
     ],
     modulos: [
-      '8 escenas animadas',
-      'Album con filtros y swipe',
-      'Lightbox',
-      'Reproductor global con fade',
-      'Safe areas iOS',
+      'Catálogo de productos',
+      'Checkout',
+      'Pedidos',
+      'Seguimiento de envíos',
+      'Usuarios',
     ],
-    stack: ['JavaScript', 'HTML5 Canvas', 'Web Audio', 'CSS3', 'Vercel'],
+    stack: ['Flutter', 'Dart', 'Python', 'Flask', 'PWA'],
     hechosVerificados: [
-      'Desplegado en vivo en Vercel.',
-      'Cero frameworks: arquitectura ligera e instantánea en móvil.',
+      'Estructura modular verificada en flutter_frontend/lib y flask_backend/app.',
+      'Evolución móvil del ecosistema e-commerce Veo.',
     ],
-    githubUrl: 'https://github.com/AlanSanchez-379/feliz-cumpleanos',
-    demoUrl: 'https://feliz-cumpleanos-omega.vercel.app',
+    githubUrl: 'https://github.com/AlanSanchez-379/veoFlutter',
   },
 ];
 
@@ -413,7 +536,7 @@ export const REPOS_ARCHIVO: RepoArchiveItem[] = [
   },
   {
     name: 'api_flask03',
-    descripcion: 'Fundamentos de APIs REST con Flask y Python (`bases_flask` + `src/`).',
+    descripcion: 'Fundamentos de APIs REST con Flask y Python (bases_flask + src/).',
     lenguaje: 'Python',
     tipo: 'Académico / Práctica',
     actualizado: 'Nov 2025',

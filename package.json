@@ -9,7 +9,6 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "estudio-markthink": "file:../Mark/videos/IA/estudio",
     "framer-motion": "^12.16.0",
     "lucide-react": "^0.511.0",
     "react": "^19.1.0",

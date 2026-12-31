@@ -3,21 +3,20 @@ export type ProjectCategory =
   | 'Sistemas B2B'
   | 'PWAs y E-commerce'
   | 'Dashboards y BI'
-  | 'Finanzas y .NET'
-  | 'Experiencias Web';
+  | 'Finanzas y .NET';
 
 export type ProjectVisibility = 'publico' | 'privado' | 'interno';
 
-export type PreviewVariant =
-  | 'container'
-  | 'liftcore'
-  | 'operaciones'
-  | 'dashboard-bi'
-  | 'verum'
-  | 'bolsas-bajio'
-  | 'veo-flutter'
-  | 'pwa-veo'
-  | 'feliz';
+export interface Captura {
+  src: string;
+  titulo: string;
+  movil?: boolean;
+}
+
+export interface Reto {
+  problema: string;
+  solucion: string;
+}
 
 export interface ArchitectureStep {
   label: string;
@@ -37,7 +36,13 @@ export interface ProjectItem {
   rol: string;
   destacado?: boolean;
   accent: 'blue' | 'emerald' | 'amber' | 'violet' | 'cyan' | 'rose';
-  preview: PreviewVariant;
+  capturas?: Captura[];
+  /** De dónde salen las capturas, o por qué no se muestran */
+  notaCapturas?: string;
+  /** Problemas concretos y cómo se resolvieron */
+  retos?: Reto[];
+  /** Con quién se hizo y qué parte es de Alan */
+  equipo?: string;
   /** Opcional: ruta en public/clips/<archivo>.mp4 cuando grabes un video real */
   clipUrl?: string;
   /** Resumen en 3 pilares solicitados para reclutamiento */

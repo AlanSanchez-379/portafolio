@@ -8,7 +8,7 @@ Para mostrar un clip real en una tarjeta, abre `src/data/proyectos.ts` y agrega 
 clipUrl: '/clips/dashboard-bi.mp4',
 ```
 
-Mientras no tenga `clipUrl`, el portafolio muestra automáticamente una **vista previa animada interactiva** en cada tarjeta.
+Mientras no tenga `clipUrl`, el portafolio muestra la primera captura del proyecto.
 
 ## Optimizar un clip pesado con FFmpeg (si tienes instalado FFmpeg)
 

@@ -49,7 +49,7 @@ export const EXPERIENCIA: ExperienceItem[] = [
     logros: [
       'Implementé autorización y aislamiento multiempresa directamente en PostgreSQL con Row Level Security (RLS) y funciones de negocio.',
       'Configuré pruebas SQL de aislamiento entre empresas e integración continua (CI) para evitar regresiones de acceso.',
-      'Más de 120 commits en producción del lado del repositorio privado del cliente.',
+      'Más de 150 commits propios en el repositorio privado del cliente.',
     ],
     stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Supabase', 'Zod'],
   },
@@ -61,7 +61,7 @@ export const EXPERIENCIA: ExperienceItem[] = [
     resumen:
       'Plataforma integral para entrenadores personales: gestión de clientes, rutinas, planes nutricionales, citas con composición corporal, alertas automáticas y seguimiento visual.',
     logros: [
-      '381 pruebas automatizadas de backend con 97 % de cobertura mediante pytest.',
+      '500 pruebas automatizadas de backend con 98 % de cobertura mediante pytest.',
       'Recorridos de punta a punta en navegador con Playwright y revisión de seguridad basada en OWASP Top 10.',
       'Diseño responsivo con Tailwind CSS y persistencia segura en Supabase.',
     ],
@@ -76,9 +76,10 @@ export const EXPERIENCIA: ExperienceItem[] = [
       'Transformé procesos manuales y múltiples hojas de cálculo en dashboards de KPIs, seguimiento de planes de trabajo y automatizaciones con reportes en tiempo real.',
     logros: [
       'Arquitectura descentralizada con Google Apps Script exponiendo cada plan como endpoint JSON independiente.',
+      'Plataforma de tickets para flotilla y capital humano con Flask, Supabase y acceso por QR.',
       'Eliminó la consolidación manual de avances entre hojas separadas de Google Drive.',
     ],
-    stack: ['JavaScript', 'Google Apps Script', 'Google Sheets', 'HTML/CSS'],
+    stack: ['JavaScript', 'Google Apps Script', 'Google Sheets', 'Flask', 'Supabase'],
   },
   {
     periodo: '2025 – 2026',
@@ -86,8 +87,9 @@ export const EXPERIENCIA: ExperienceItem[] = [
     organizacion: 'Proyectos propios y clientes locales',
     modalidad: 'León, Guanajuato',
     resumen:
-      'Construcción de PWAs de e-commerce (mayoreo/menudeo), apps móviles con Flutter + Flask, sistema de finanzas personales y empresariales en .NET 9 y experiencias web interactivas.',
+      'Tienda en línea en producción con pagos y envíos (en equipo), sistema de finanzas personales y de negocio en .NET 9 y proyectos universitarios con Angular y Flutter.',
     logros: [
+      'Tienda bolsasdelbajio.com: pagos con Stripe, envíos con Skydropx, mayoreo y punto de venta.',
       'Arquitectura en capas (Clean Architecture) en C# / .NET 9 para el sistema financiero VERUM.',
       'APIs REST modulares con Flask Blueprints conectadas a PostgreSQL/Supabase y TiDB/MySQL.',
     ],
@@ -136,7 +138,7 @@ export const STACK_GRUPOS: StackGroup[] = [
   {
     grupo: 'Calidad y Seguridad',
     items: [
-      'pytest (97% cobertura)',
+      'pytest (98 % cobertura)',
       'Pruebas SQL RLS',
       'Playwright (E2E)',
       'OWASP Top 10',
