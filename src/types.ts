@@ -5,7 +5,7 @@ export type ProjectCategory =
   | 'Dashboards y BI'
   | 'Finanzas y .NET';
 
-export type ProjectVisibility = 'publico' | 'privado' | 'interno';
+export type ProjectVisibility = 'publico' | 'privado' | 'interno' | 'cliente';
 
 export interface Captura {
   src: string;

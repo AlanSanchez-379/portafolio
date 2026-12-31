@@ -90,10 +90,11 @@ export const EXPERIENCIA: ExperienceItem[] = [
       'Tienda en línea en producción con pagos y envíos (en equipo), sistema de finanzas personales y de negocio en .NET 9 y proyectos universitarios con Angular y Flutter.',
     logros: [
       'Tienda bolsasdelbajio.com: pagos con Stripe, envíos con Skydropx, mayoreo y punto de venta.',
+      'Estadías de ingeniería: PWA de órdenes y medidas para la sastrería Hantonio Jaramillo, con React, .NET 9 y SQL Server (equipo de 3).',
       'Arquitectura en capas (Clean Architecture) en C# / .NET 9 para el sistema financiero VERUM.',
       'APIs REST modulares con Flask Blueprints conectadas a PostgreSQL/Supabase y TiDB/MySQL.',
     ],
-    stack: ['Flask', 'Angular', 'Flutter', 'C#', '.NET 9', 'Tailwind CSS'],
+    stack: ['Flask', 'React', 'Angular', 'Flutter', 'C#', '.NET 9', 'SQL Server'],
   },
 ];
 
@@ -129,6 +130,7 @@ export const STACK_GRUPOS: StackGroup[] = [
     items: [
       'PostgreSQL',
       'Supabase (Auth, Storage, RLS)',
+      'SQL Server',
       'TiDB / MySQL',
       'Google Sheets API',
       'Vercel',

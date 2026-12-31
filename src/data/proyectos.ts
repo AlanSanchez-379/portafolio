@@ -238,6 +238,88 @@ export const PROYECTOS: ProjectItem[] = [
     ],
   },
   {
+    id: 'hantonio-jaramillo',
+    repoName: 'Sistema Hantonio Jaramillo',
+    titulo: 'Hantonio Jaramillo — Sastrería a la medida',
+    subtitulo: 'PWA para órdenes, medidas y cobranza de trajes a la medida',
+    categoria: 'Sistemas B2B',
+    visibilidad: 'cliente',
+    estado: 'Proyecto de estadías',
+    periodo: 'Dic 2025 – Sep 2026',
+    rol: 'Desarrollador full-stack (equipo de 3)',
+    destacado: true,
+    accent: 'amber',
+    capturas: [
+      { src: '/capturas/hantonio/configurador.webp', titulo: 'Configurador visual del traje' },
+      { src: '/capturas/hantonio/detalle.webp', titulo: 'Vista en grande con carrusel' },
+      { src: '/capturas/hantonio/panel.webp', titulo: 'Panel con ingresos y saldo por cobrar' },
+      { src: '/capturas/hantonio/ordenes.webp', titulo: 'Órdenes y su estatus' },
+      { src: '/capturas/hantonio/movil-configurador.webp', titulo: 'Configurador en el celular', movil: true },
+      { src: '/capturas/hantonio/movil-detalle.webp', titulo: 'Detalle en el celular', movil: true },
+    ],
+    notaCapturas: 'Pantallas reales con datos ficticios',
+    equipo:
+      'Proyecto de estadías hecho en equipo con Omar García y Brayan Domínguez. En la etapa final preparé la PWA para su despliegue, la hice responsiva y rehíce el selector visual de prendas.',
+    retos: [
+      {
+        problema:
+          'La app dependía de un script externo de Tailwind, así que los estilos no podían funcionar sin internet.',
+        solucion:
+          'Corregí la compilación con Tailwind 4 y quité ese script: ahora los estilos van dentro de la app.',
+      },
+      {
+        problema:
+          'En pantallas bajas, el botón «Confirmar selección» quedaba cortado y no se podía elegir la pieza.',
+        solucion:
+          'Ajusté la vista previa a la altura disponible y le agregué carrusel con flechas, teclado y deslizamiento táctil.',
+      },
+      {
+        problema:
+          'La dirección de la API estaba fija a la computadora de desarrollo y no se podía publicar.',
+        solucion:
+          'La pasé a una variable de entorno, para que cada ambiente use la suya sin tocar el código.',
+      },
+      {
+        problema:
+          'Las imágenes de los estilos pesan varios MB y volverían lenta la instalación en el celular.',
+        solucion:
+          'No se descargan al instalar: cada imagen se guarda en el dispositivo la primera vez que se ve.',
+      },
+    ],
+    paraQuien:
+      'Una sastrería de trajes a la medida, con personal administrativo y de taller en distintas sucursales.',
+    problema:
+      'Clientes, medidas, pedidos y costos se llevaban en hojas de Excel: había datos duplicados, errores al capturar medidas y ninguna forma de saber en qué etapa iba cada traje.',
+    comoSeResolvio:
+      'Construimos una PWA en React conectada a una API en ASP.NET Core (.NET 9) con SQL Server. La orden se arma eligiendo cada detalle con imágenes y reúne medidas, estatus, abonos y saldo.',
+    solucionPasos: [
+      'Una sola orden para saco, pantalón, chaleco, camisa y zapatos, cada uno con sus propias especificaciones.',
+      'El formulario muestra solo las secciones que corresponden al tipo de traje elegido.',
+      'Botones para copiar y pegar especificaciones entre órdenes, y resumen descargable.',
+      'Panel con ingresos, saldo por cobrar, próximas citas y prendas más pedidas por sucursal.',
+    ],
+    arquitectura: [
+      { label: 'PWA en React', sublabel: 'Vite + Tailwind 4', tone: 'blue' },
+      { label: 'API REST', sublabel: 'ASP.NET Core .NET 9 + JWT', tone: 'violet' },
+      { label: 'EF Core', sublabel: '14 modelos y migraciones', tone: 'emerald' },
+      { label: 'SQL Server', sublabel: 'Órdenes, medidas y finanzas', tone: 'amber' },
+    ],
+    modulos: [
+      'Órdenes y estatus',
+      'Configurador de prendas',
+      'Medidas por prenda',
+      'Clientes',
+      'Costos y saldos',
+      'Usuarios y sucursales',
+    ],
+    stack: ['React', 'Vite', 'Tailwind CSS', 'PWA', 'C#', '.NET 9', 'Entity Framework Core', 'SQL Server', 'JWT'],
+    hechosVerificados: [
+      '15 controladores en la API y 14 modelos de datos.',
+      '46 opciones con imagen solo para configurar el saco.',
+      'Pantallas distintas para Administrador y Empleado.',
+    ],
+  },
+  {
     id: 'tickets-operaciones',
     titulo: 'Plataforma de Tickets Multi-departamento',
     subtitulo: 'Solicitudes de flotilla y de capital humano con acceso por QR',

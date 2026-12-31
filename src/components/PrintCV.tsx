@@ -64,7 +64,7 @@ export function PrintCV() {
             <div key={p.id} className="print-avoid-break border-l-2 border-slate-300 pl-2.5">
               <div className="flex justify-between">
                 <strong className="text-slate-900">
-                  {p.titulo} ({p.visibilidad === 'publico' ? 'Público' : 'Privado/Interno'})
+                  {p.titulo} ({{ publico: 'Público', privado: 'Privado', interno: 'Interno', cliente: 'Cliente' }[p.visibilidad]})
                 </strong>
                 <span className="text-[10px] text-slate-500">{p.stack.slice(0, 4).join(' · ')}</span>
               </div>

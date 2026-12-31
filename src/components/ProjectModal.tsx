@@ -73,7 +73,7 @@ export function ProjectModal({ project, onClose, onPrev, onNext }: ProjectModalP
                   {project.visibilidad !== 'publico' && (
                     <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 px-2 py-0.5 font-medium text-amber-700 dark:text-amber-300 border border-amber-500/20">
                       <Lock className="h-3 w-3" />
-                      {project.visibilidad === 'privado' ? 'Repo privado' : 'Trabajo interno'}
+                      {{ publico: 'Repo público', privado: 'Repo privado', interno: 'Trabajo interno', cliente: 'Proyecto de cliente' }[project.visibilidad]}
                     </span>
                   )}
                 </div>
