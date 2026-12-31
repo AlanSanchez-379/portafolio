@@ -60,11 +60,11 @@ export function PrintCV() {
           Catálogo de Sistemas (Resumen de Impacto)
         </h2>
         <div className="grid grid-cols-1 gap-2">
-          {PROYECTOS.slice(0, 7).map((p) => (
+          {PROYECTOS.slice(0, 8).map((p) => (
             <div key={p.id} className="print-avoid-break border-l-2 border-slate-300 pl-2.5">
               <div className="flex justify-between">
                 <strong className="text-slate-900">
-                  {p.titulo} ({{ publico: 'Público', privado: 'Privado', interno: 'Interno', cliente: 'Cliente' }[p.visibilidad]})
+                  {p.titulo} ({{ publico: 'Público', privado: 'Privado', interno: 'Interno', cliente: 'Cliente', prototipo: 'Datos simulados' }[p.visibilidad]})
                 </strong>
                 <span className="text-[10px] text-slate-500">{p.stack.slice(0, 4).join(' · ')}</span>
               </div>

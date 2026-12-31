@@ -382,6 +382,87 @@ export const PROYECTOS: ProjectItem[] = [
     ],
   },
   {
+    id: 'control-maestro-flota',
+    titulo: 'Control Maestro de Flota (prototipo)',
+    subtitulo: 'Velocidad, mantenimiento, siniestros y ubicación en un solo tablero',
+    categoria: 'Dashboards y BI',
+    visibilidad: 'prototipo',
+    estado: 'Prototipo con datos simulados',
+    periodo: 'Dic 2026',
+    rol: 'Proyecto personal',
+    destacado: true,
+    accent: 'cyan',
+    capturas: [
+      { src: '/capturas/flota/panel.webp', titulo: 'Indicadores, velocidad, ubicación y siniestros' },
+      { src: '/capturas/flota/detalle.webp', titulo: 'Detalle de la unidad con ticket sugerido' },
+      { src: '/capturas/flota/tabla.webp', titulo: 'Unidades con mantenimiento vencido' },
+      { src: '/capturas/flota/movil-panel.webp', titulo: 'Tablero en el celular', movil: true },
+      { src: '/capturas/flota/movil-detalle.webp', titulo: 'Detalle en el celular', movil: true },
+    ],
+    notaCapturas: 'Prototipo con datos simulados',
+    equipo:
+      'Es la evolución que propongo para la plataforma de tickets. No se ha instalado en ninguna empresa: las unidades, los choferes y el Odoo con el que se prueba son simulados.',
+    retos: [
+      {
+        problema:
+          'Un servicio preventivo puede vencer por kilómetros o por tiempo, y revisar solo uno deja pasar unidades.',
+        solucion:
+          'Se calculan los dos y manda el que venza primero. Si la unidad no tiene historial, se marca así en lugar de darla por al día.',
+      },
+      {
+        problema:
+          'Una unidad que dejó de transmitir puede aparecer como «en zona» por su última posición.',
+        solucion:
+          'Después de 6 horas sin señal, ese estado pesa más que la ubicación y se muestra como última posición conocida.',
+      },
+      {
+        problema:
+          'Generar tickets automáticos puede llenar el tablero de repetidos.',
+        solucion:
+          'Solo se sugiere un ticket si la unidad está vencida y no tiene ya uno de mantenimiento abierto.',
+      },
+      {
+        problema:
+          'Conectarse a un ERP implica el riesgo de alterar datos de la operación.',
+        solucion:
+          'El conector solo usa la operación de lectura de la API de Odoo y trae los registros por lotes.',
+      },
+    ],
+    paraQuien:
+      'Responsables de flotilla que hoy revisan el ERP, el GPS y los reportes de siniestros por separado.',
+    problema:
+      'Con los datos repartidos, es difícil saber qué unidades exceden la velocidad, cuáles necesitan servicio, quién fue responsable de un siniestro y cuáles están fuera de alcance.',
+    comoSeResolvio:
+      'Un proceso en Python cruza por placa las unidades y servicios de Odoo, la velocidad y posición del GPS y los siniestros de Tickets. Con eso arma un tablero que se puede filtrar y abrir por unidad.',
+    solucionPasos: [
+      'Conector de lectura para los modelos de flotilla de Odoo por XML-RPC.',
+      'Reglas separadas y probadas: velocidad, mantenimiento, alcance y tickets.',
+      'Servidor simulado que responde con el mismo protocolo que Odoo, para probar sin tocar datos reales.',
+      'Sugerencia de ticket con los mismos campos que usa la plataforma de tickets.',
+    ],
+    arquitectura: [
+      { label: 'Fuentes', sublabel: 'Odoo + GPS + Tickets', tone: 'violet' },
+      { label: 'Conector', sublabel: 'Python, solo lectura', tone: 'amber' },
+      { label: 'Reglas', sublabel: 'KPIs y alertas', tone: 'emerald' },
+      { label: 'Tablero', sublabel: 'JavaScript + SVG', tone: 'blue' },
+    ],
+    modulos: [
+      'Indicadores',
+      'Velocidad',
+      'Mantenimiento preventivo',
+      'Siniestros y responsables',
+      'Fuera de alcance',
+      'Tickets sugeridos',
+    ],
+    stack: ['Python', 'Odoo XML-RPC', 'JavaScript', 'SVG', 'pytest'],
+    hechosVerificados: [
+      '23 pruebas automatizadas del conector y las reglas.',
+      'Demo navegable con 24 unidades simuladas.',
+      'Probado contra un Odoo simulado; falta validarlo con uno real.',
+    ],
+    demoUrl: '/demos/flota/index.html',
+  },
+  {
     id: 'verum',
     repoName: 'VERUM',
     titulo: 'VERUM — Finanzas Personales y de Negocio',
