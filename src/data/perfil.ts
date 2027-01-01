@@ -49,7 +49,7 @@ export const EXPERIENCIA: ExperienceItem[] = [
     logros: [
       'Implementé autorización y aislamiento multiempresa directamente en PostgreSQL con Row Level Security (RLS) y funciones de negocio.',
       'Configuré pruebas SQL de aislamiento entre empresas e integración continua (CI) para evitar regresiones de acceso.',
-      'Más de 150 commits propios en el repositorio privado del cliente.',
+      'En línea desde diciembre de 2026, con más de 150 commits propios en el repositorio privado del cliente.',
     ],
     stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Supabase', 'Zod'],
   },

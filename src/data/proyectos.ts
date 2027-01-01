@@ -10,7 +10,9 @@ const CAPTURAS_CONTAINER: Captura[] | undefined = import.meta.env.DEV
       { src: '/privado/container/pedidos.webp', titulo: 'Pedidos y su estado' },
       { src: '/privado/container/cotizaciones.webp', titulo: 'Cotizaciones y contrapropuestas' },
       { src: '/privado/container/cartera.webp', titulo: 'Cartera y cobranza' },
-      { src: '/privado/container/catalogo.webp', titulo: 'Catálogo' },
+      { src: '/privado/container/catalogo.webp', titulo: 'Catálogo con temporadas y filtros' },
+      { src: '/privado/container/movil-catalogo.webp', titulo: 'Catálogo sin iniciar sesión, en el celular', movil: true },
+      { src: '/privado/container/movil-pedidos.webp', titulo: 'Pedidos del cliente, en el celular', movil: true },
     ]
   : undefined;
 
@@ -183,7 +185,7 @@ export const PROYECTOS: ProjectItem[] = [
     subtitulo: 'Plataforma B2B multiempresa de cotizaciones, pedidos y cartera',
     categoria: 'Sistemas B2B',
     visibilidad: 'privado',
-    estado: 'En desarrollo activo',
+    estado: 'En línea desde diciembre de 2026, con mejoras continuas',
     periodo: 'Nov 2026 – Hoy',
     rol: 'Desarrollador principal',
     destacado: true,
@@ -203,6 +205,24 @@ export const PROYECTOS: ProjectItem[] = [
         solucion:
           'Versiones inmutables: cada contrapropuesta genera una versión nueva y solo se puede aceptar la vigente.',
       },
+      {
+        problema:
+          'Un visitante arma su pedido sin cuenta y podía perderlo al registrarse o al abrir la liga del correo en otro navegador.',
+        solucion:
+          'El carrito se guarda en su navegador y se respalda en el servidor junto con su registro. Al entrar por primera vez lo recupera, ya validado contra el catálogo.',
+      },
+      {
+        problema:
+          'Con doble clic o mala señal, el mismo pedido podía enviarse dos veces.',
+        solucion:
+          'Cada intento lleva una llave única: si se repite, la base devuelve el pedido que ya existe en lugar de crear otro.',
+      },
+      {
+        problema:
+          'El catálogo es público, pero los precios y costos no deben salir nunca del panel.',
+        solucion:
+          'El portal solo recibe una lista fija de campos permitidos, con límite de consultas por visitante. Una prueba automática falla si alguien expone un dato confidencial.',
+      },
     ],
     paraQuien:
       'Operación comercial B2B y sus clientes empresariales que requieren un portal privado para cotizar, dar seguimiento a pedidos y consultar facturación.',
@@ -211,10 +231,11 @@ export const PROYECTOS: ProjectItem[] = [
     comoSeResolvio:
       'Construí una aplicación multiempresa donde toda la autorización y las reglas de negocio viven en PostgreSQL (Row Level Security + funciones SQL), respaldadas por pruebas de aislamiento en CI.',
     solucionPasos: [
-      'Catálogo digital y portal independiente para cada empresa cliente.',
+      'Catálogo que se consulta sin iniciar sesión y portal propio para cada cliente.',
       'Cotizador con generación de PDF, historial de versiones y flujo de contrapropuesta.',
       'Seguimiento de pedidos, facturación por parcialidades y control de cartera.',
       'Seguridad resuelta desde la base de datos con políticas RLS y pruebas SQL automatizadas.',
+      'Panel y portal instalables como app, con avisos dentro del sistema y por correo.',
     ],
     arquitectura: [
       { label: 'Portal Cliente / Admin', sublabel: 'Next.js + Zod', tone: 'cyan' },
@@ -230,11 +251,13 @@ export const PROYECTOS: ProjectItem[] = [
       'Facturas por parcialidades',
       'Cartera y portal cliente',
     ],
-    stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Supabase', 'Zod', 'CI'],
+    stack: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Supabase', 'Zod', 'Tailwind CSS', 'PWA', 'Vercel', 'CI'],
     hechosVerificados: [
       'Más de 150 commits propios registrados en el repositorio privado del cliente.',
       'Autorización centralizada en PostgreSQL mediante Row Level Security (RLS).',
-      'Pruebas SQL de aislamiento entre empresas integradas en CI.',
+      '24 archivos de pruebas SQL de permisos, aislamiento y reglas de negocio, integrados en CI.',
+      '398 pruebas unitarias en verde.',
+      'En línea desde el 2 de diciembre de 2026.',
     ],
   },
   {

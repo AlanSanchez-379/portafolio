@@ -7,11 +7,12 @@ import { varsDe } from '../data/temas';
 import { Dispositivo, Inclinable } from './Dispositivo';
 import { NombreElastico } from './NombreElastico';
 
-const ORDEN = ['liftcore', 'bolsas-bajio', 'hantonio-jaramillo', 'verum', 'control-maestro-flota', 'tickets-operaciones', 'dashboard-gerencia-operaciones'];
+const ORDEN = ['liftcore', 'container-trading', 'bolsas-bajio', 'hantonio-jaramillo', 'verum', 'control-maestro-flota', 'tickets-operaciones', 'dashboard-gerencia-operaciones'];
 const MUESTRA = ORDEN.flatMap((id) => {
   const p = PROYECTOS.find((x) => x.id === id);
   const escritorio = p?.capturas?.find((c) => !c.movil);
-  return p && escritorio ? [{ p, escritorio, movil: p.capturas?.find((c) => c.movil) }] : [];
+  // Sin capturas públicas (Container), la laptop muestra el diagrama del sistema
+  return p ? [{ p, escritorio, movil: p.capturas?.find((c) => c.movil) }] : [];
 });
 const SEGUNDOS = 4.5;
 
@@ -60,7 +61,7 @@ export function Portada({ abrir, pausada }: { abrir: (id: string) => void; pausa
         <motion.div style={{ y }} className="portada-equipo">
           <Inclinable>
             <button className="sin-estilo" onClick={() => abrir(actual.p.id)} aria-label={`Abrir el caso ${actual.p.titulo}`}>
-              <Dispositivo escritorio={actual.escritorio} movil={actual.movil} prioridad />
+              <Dispositivo escritorio={actual.escritorio} pasos={actual.p.arquitectura} movil={actual.movil} prioridad />
             </button>
           </Inclinable>
         </motion.div>

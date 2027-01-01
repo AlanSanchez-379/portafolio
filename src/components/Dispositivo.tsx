@@ -1,6 +1,7 @@
 import type { PointerEvent, ReactNode } from 'react';
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
-import type { Captura } from '../types';
+import type { ArchitectureStep, Captura } from '../types';
+import { ArchitectureFlow } from './ArchitectureFlow';
 
 /** Inclina su contenido en 3D siguiendo el cursor. En pantallas táctiles no hace nada. */
 export function Inclinable({ children, className = '' }: { children: ReactNode; className?: string }) {
@@ -26,13 +27,36 @@ export function Inclinable({ children, className = '' }: { children: ReactNode; 
   );
 }
 
+interface DispositivoProps {
+  escritorio?: Captura;
+  /** Diagrama que se ve en la laptop cuando no hay captura. */
+  pasos?: ArchitectureStep[];
+  movil?: Captura;
+  prioridad?: boolean;
+}
+
+const CORTINA = {
+  initial: { clipPath: 'inset(0 0 100% 0)' },
+  animate: { clipPath: 'inset(0 0 0% 0)' },
+  exit: { opacity: 0.99 },
+  transition: { duration: 0.75, ease: [0.76, 0, 0.24, 1] as const },
+};
+
 /** Laptop y celular con capturas reales. Al cambiar de captura, la nueva entra como cortina. */
-export function Dispositivo({ escritorio, movil, prioridad }: { escritorio: Captura; movil?: Captura; prioridad?: boolean }) {
+export function Dispositivo({ escritorio, pasos = [], movil, prioridad }: DispositivoProps) {
   return (
     <div className="equipo">
       <div className="laptop">
         <div className="laptop-pantalla">
-          <Pantalla captura={escritorio} prioridad={prioridad} />
+          <AnimatePresence initial={false}>
+            {escritorio ? (
+              <Imagen key={escritorio.src} captura={escritorio} prioridad={prioridad} />
+            ) : (
+              <motion.div key="diagrama" className="laptop-diagrama" {...CORTINA}>
+                <ArchitectureFlow steps={pasos} />
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
         <div className="laptop-base" />
       </div>
@@ -46,7 +70,9 @@ export function Dispositivo({ escritorio, movil, prioridad }: { escritorio: Capt
             exit={{ y: 90, opacity: 0 }}
             transition={{ type: 'spring', stiffness: 130, damping: 18 }}
           >
-            <Pantalla captura={movil} prioridad={prioridad} />
+            <AnimatePresence initial={false}>
+              <Imagen key={movil.src} captura={movil} prioridad={prioridad} />
+            </AnimatePresence>
           </motion.div>
         )}
       </AnimatePresence>
@@ -54,20 +80,8 @@ export function Dispositivo({ escritorio, movil, prioridad }: { escritorio: Capt
   );
 }
 
-function Pantalla({ captura, prioridad }: { captura: Captura; prioridad?: boolean }) {
+function Imagen({ captura, prioridad }: { captura: Captura; prioridad?: boolean }) {
   return (
-    <AnimatePresence initial={false}>
-      <motion.img
-        key={captura.src}
-        src={captura.src}
-        alt={captura.titulo}
-        loading={prioridad ? 'eager' : 'lazy'}
-        draggable={false}
-        initial={{ clipPath: 'inset(0 0 100% 0)' }}
-        animate={{ clipPath: 'inset(0 0 0% 0)' }}
-        exit={{ opacity: 0.99 }}
-        transition={{ duration: 0.75, ease: [0.76, 0, 0.24, 1] }}
-      />
-    </AnimatePresence>
+    <motion.img src={captura.src} alt={captura.titulo} loading={prioridad ? 'eager' : 'lazy'} draggable={false} {...CORTINA} />
   );
 }

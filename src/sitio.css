@@ -66,6 +66,13 @@ section[id] { scroll-margin-top: 0; }
 .laptop { width: 94%; }
 .laptop-pantalla { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border: clamp(6px, .8vw, 12px) solid #16161a; border-radius: clamp(10px, 1.3vw, 20px) clamp(10px, 1.3vw, 20px) 0 0; background: #16161a; }
 .laptop-pantalla img, .celular img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.laptop-diagrama { position: absolute; inset: 0; display: grid; align-content: center; padding: 0 9%; background: var(--tinta); color: var(--fondo); container-type: size; text-align: left; }
+.laptop-diagrama .flujo { gap: 5.5cqh; }
+.laptop-diagrama .flujo li { padding: 3.6cqh 3.4cqw; border-radius: 2cqw; flex-wrap: nowrap; }
+.laptop-diagrama .flujo strong { font-size: 3.7cqw; }
+.laptop-diagrama .flujo span { font-size: 2.7cqw; }
+.laptop-diagrama .flujo li + li::before { top: calc(-5.5cqh - 2px); height: 5.5cqh; }
+.laptop-diagrama .flujo li + li::after { top: calc(-5.5cqh - 5px); width: 10px; height: 10px; left: 30px; }
 .laptop-base { width: 108%; margin-left: -4%; height: clamp(10px, 1.3vw, 20px); border-radius: 2px 2px 14px 14px; background: linear-gradient(#d6d7db 0 22%, #a9abb2); box-shadow: 0 26px 40px -16px #0007; }
 .celular { position: absolute; right: 0; bottom: 0; width: 21%; aspect-ratio: 390 / 844; overflow: hidden; border: clamp(4px, .5vw, 8px) solid #16161a; border-radius: clamp(14px, 1.9vw, 30px); background: #16161a; box-shadow: 0 24px 44px -14px #000a; transform: translateZ(70px); }
 
