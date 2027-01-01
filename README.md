@@ -10,6 +10,7 @@ Portafolio visual tipo CV construido con **React + Vite + Tailwind CSS + Framer 
 - **Conexión en vivo con la API pública de GitHub** (con respaldo local si no hay conexión).
 - **CV imprimible / exportable a PDF** en formato limpio ATS-friendly con un clic.
 - **Modo oscuro y claro**.
+- **Animado en escritorio y celular**: cada sistema es una escena con su color (`src/data/temas.ts`) y todo se queda quieto si el equipo pide movimiento reducido.
 
 ## Correr en local
 

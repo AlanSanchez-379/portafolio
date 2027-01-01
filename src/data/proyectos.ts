@@ -604,7 +604,7 @@ export const PROYECTOS: ProjectItem[] = [
   {
     id: 'pwa-veo',
     repoName: 'PwaVeo',
-    titulo: 'Veo Web — E-commerce con Angular + Flask',
+    titulo: 'Veo Web — E‑commerce con Angular + Flask',
     subtitulo: 'Plataforma completa con 11 módulos de API REST y dashboard de ventas',
     categoria: 'PWAs y E-commerce',
     visibilidad: 'publico',
@@ -647,7 +647,7 @@ export const PROYECTOS: ProjectItem[] = [
   {
     id: 'veo-flutter',
     repoName: 'veoFlutter',
-    titulo: 'Veo Flutter — App Móvil / PWA de E-commerce',
+    titulo: 'Veo Flutter — App Móvil / PWA de E‑commerce',
     subtitulo: 'Cliente multiplataforma en Flutter conectado a API en Flask',
     categoria: 'PWAs y E-commerce',
     visibilidad: 'publico',

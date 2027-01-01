@@ -1,41 +1,47 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import type { ProjectItem } from '../types';
-import { ProjectPreview } from './ProjectPreview';
+import { ArchitectureFlow } from './ArchitectureFlow';
 
-/** Capturas reales del sistema, con miniaturas. Se monta con key={project.id}. */
+/** Capturas reales: se deslizan con el dedo o se eligen por miniatura. Se monta con key={project.id}. */
 export function Galeria({ project }: { project: ProjectItem }) {
+  const riel = useRef<HTMLDivElement>(null);
   const [activa, setActiva] = useState(0);
   const capturas = project.capturas ?? [];
-  if (!capturas.length) return <ProjectPreview project={project} />;
-  const actual = capturas[activa];
+  if (!capturas.length) {
+    return (
+      <div className="caso-diagrama">
+        <ArchitectureFlow steps={project.arquitectura} />
+        {project.notaCapturas && <p>{project.notaCapturas}</p>}
+      </div>
+    );
+  }
+
+  const ir = (i: number) => {
+    const r = riel.current;
+    r?.scrollTo({ left: i * r.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  };
 
   return (
-    <figure>
-      <div className="flex items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-slate-900">
-        <a href={actual.src} target="_blank" rel="noreferrer" title="Abrir en tamaño completo">
-          <img
-            src={actual.src}
-            alt={actual.titulo}
-            className={actual.movil ? 'max-h-[60vh] w-auto' : 'w-full'}
-          />
-        </a>
+    <figure className="galeria">
+      <div
+        ref={riel}
+        className="galeria-riel"
+        onScroll={(e) => setActiva(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}
+      >
+        {capturas.map((c, i) => (
+          <a key={c.src} href={c.src} target="_blank" rel="noreferrer" tabIndex={i === activa ? 0 : -1} className={c.movil ? 'alta' : ''}>
+            <img src={c.src} alt={c.titulo} />
+          </a>
+        ))}
       </div>
-      <figcaption className="mt-2 flex flex-wrap justify-between gap-2 text-xs text-slate-600 dark:text-slate-400">
-        <span className="font-medium text-slate-800 dark:text-slate-200">{actual.titulo}</span>
+      <figcaption>
+        <strong aria-live="polite">{capturas[activa]?.titulo}</strong>
         <span>{project.notaCapturas}</span>
       </figcaption>
-      <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
+      <div className="galeria-minis">
         {capturas.map((c, i) => (
-          <button
-            key={c.src}
-            onClick={() => setActiva(i)}
-            aria-label={`Ver captura: ${c.titulo}`}
-            aria-pressed={i === activa}
-            className={`h-14 w-20 shrink-0 cursor-pointer overflow-hidden rounded-lg border-2 transition ${
-              i === activa ? 'border-blue-500' : 'border-transparent opacity-60 hover:opacity-100'
-            }`}
-          >
-            <img src={c.src} alt="" className="h-full w-full object-cover object-top" />
+          <button key={c.src} onClick={() => ir(i)} aria-label={`Ver captura: ${c.titulo}`} aria-pressed={i === activa}>
+            <img src={c.src} alt="" />
           </button>
         ))}
       </div>
