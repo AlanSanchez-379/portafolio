@@ -635,6 +635,16 @@ export const PROYECTOS: ProjectItem[] = [
     periodo: 'Dic 2025',
     rol: 'Desarrollador full-stack',
     accent: 'blue',
+    capturas: [
+      { src: '/capturas/veo-web/inicio.webp', titulo: 'Portada de la tienda' },
+      { src: '/capturas/veo-web/catalogo.webp', titulo: 'Catálogo de la tienda' },
+      { src: '/capturas/veo-web/producto.webp', titulo: 'Producto con color, talla y cantidad' },
+      { src: '/capturas/veo-web/panel.webp', titulo: 'Panel con ventas de la semana y pedidos recientes' },
+      { src: '/capturas/veo-web/inventario.webp', titulo: 'Inventario de insumos con alerta de stock bajo' },
+      { src: '/capturas/veo-web/movil-producto.webp', titulo: 'Producto en el celular', movil: true },
+      { src: '/capturas/veo-web/movil-catalogo.webp', titulo: 'Catálogo en el celular', movil: true },
+    ],
+    notaCapturas: 'Pantallas reales con datos ficticios',
     equipo: 'Proyecto universitario. La planeación inicial se hizo en equipo en el repositorio Veo.',
     paraQuien:
       'Negocio comercial (empresa Veo) que requería tanto tienda en línea para clientes como control administrativo de inventario, reseñas y ventas.',
@@ -678,6 +688,16 @@ export const PROYECTOS: ProjectItem[] = [
     periodo: 'Ene 2026',
     rol: 'Desarrollador móvil y backend',
     accent: 'blue',
+    capturas: [
+      { src: '/capturas/veo-flutter/galeria.webp', titulo: 'Galería de productos' },
+      { src: '/capturas/veo-flutter/pedidos.webp', titulo: 'Pedido con productos, envío y dirección' },
+      { src: '/capturas/veo-flutter/carrito.webp', titulo: 'Carrito lateral con total' },
+      { src: '/capturas/veo-flutter/coleccion.webp', titulo: 'Presentación de la colección Iris' },
+      { src: '/capturas/veo-flutter/movil-galeria.webp', titulo: 'Galería en el celular', movil: true },
+      { src: '/capturas/veo-flutter/movil-producto.webp', titulo: 'Detalle del producto en el celular', movil: true },
+      { src: '/capturas/veo-flutter/movil-pedido.webp', titulo: 'Seguimiento del pedido en el celular', movil: true },
+    ],
+    notaCapturas: 'Pantallas reales con datos ficticios',
     equipo: 'Proyecto universitario.',
     paraQuien:
       'Clientes de una tienda que prefieren explorar productos, hacer checkout y rastrear envíos desde una experiencia móvil nativa o instalable.',
