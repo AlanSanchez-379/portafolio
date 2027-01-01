@@ -1,20 +1,15 @@
 import type { Captura, ProjectItem, RepoArchiveItem } from '../types';
 
-/**
- * Capturas de Container: solo existen en npm run dev (carpeta privado/, fuera de Git).
- * El contrato pide confidencialidad; no moverlas a public/ sin permiso por escrito.
- */
-const CAPTURAS_CONTAINER: Captura[] | undefined = import.meta.env.DEV
-  ? [
-      { src: '/privado/container/inicio.webp', titulo: 'Tablero operativo' },
-      { src: '/privado/container/pedidos.webp', titulo: 'Pedidos y su estado' },
-      { src: '/privado/container/cotizaciones.webp', titulo: 'Cotizaciones y contrapropuestas' },
-      { src: '/privado/container/cartera.webp', titulo: 'Cartera y cobranza' },
-      { src: '/privado/container/catalogo.webp', titulo: 'Catálogo con temporadas y filtros' },
-      { src: '/privado/container/movil-catalogo.webp', titulo: 'Catálogo sin iniciar sesión, en el celular', movil: true },
-      { src: '/privado/container/movil-pedidos.webp', titulo: 'Pedidos del cliente, en el celular', movil: true },
-    ]
-  : undefined;
+/** Capturas de Container: datos de ejemplo, sin nombres, costos ni ganancia. El código es privado. */
+const CAPTURAS_CONTAINER: Captura[] = [
+  { src: '/capturas/container/inicio.webp', titulo: 'Tablero operativo' },
+  { src: '/capturas/container/pedidos.webp', titulo: 'Pedidos y su estado' },
+  { src: '/capturas/container/cotizaciones.webp', titulo: 'Cotizaciones y contrapropuestas' },
+  { src: '/capturas/container/cartera.webp', titulo: 'Cartera y cobranza' },
+  { src: '/capturas/container/catalogo.webp', titulo: 'Catálogo con temporadas y filtros' },
+  { src: '/capturas/container/movil-catalogo.webp', titulo: 'Catálogo sin iniciar sesión, en el celular', movil: true },
+  { src: '/capturas/container/movil-pedidos.webp', titulo: 'Pedidos del cliente, en el celular', movil: true },
+];
 
 export const PROYECTOS: ProjectItem[] = [
   {
@@ -191,7 +186,7 @@ export const PROYECTOS: ProjectItem[] = [
     destacado: true,
     accent: 'cyan',
     capturas: CAPTURAS_CONTAINER,
-    notaCapturas: 'Proyecto confidencial: las pantallas se muestran en entrevista',
+    notaCapturas: 'Pantallas reales con datos de ejemplo; el código es privado',
     retos: [
       {
         problema:

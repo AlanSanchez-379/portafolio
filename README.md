@@ -4,7 +4,6 @@ Portafolio visual tipo CV construido con **React + Vite + Tailwind CSS + Framer 
 
 - **Capturas reales** de cada sistema con datos ficticios (`public/capturas/`), y soporte para clips en `public/clips/*.mp4`.
 - **Liga directa por caso**: `/?caso=liftcore`, para mandarla en una postulación.
-- **Capturas confidenciales** en `privado/` (fuera de Git): solo se ven con `npm run dev`, para enseñarlas en una entrevista.
 - **Fichas orientadas a reclutadores**: *Para quién es*, *Qué se resolvió* y *Cómo se resolvió* en cada tarjeta y en el modal interactivo de caso de estudio.
 - **Diagrama de arquitectura animado** por proyecto.
 - **Conexión en vivo con la API pública de GitHub** (con respaldo local si no hay conexión).
