@@ -46,7 +46,7 @@ export function Trayectoria() {
   const alto = useSpring(scrollYProgress, { stiffness: 120, damping: 26 });
   return (
     <section id="experiencia" className="franja">
-      <h2 className="titular">Trayectoria</h2>
+      <h2 className="titular">Trayectoria y lo que aprendí</h2>
       <div ref={ref} className="linea">
         <motion.span className="linea-avance" style={{ scaleY: alto }} aria-hidden="true" />
         {EXPERIENCIA.map((e) => (
@@ -54,9 +54,13 @@ export function Trayectoria() {
             <p className="linea-fecha">{e.periodo}</p>
             <div>
               <h3>{e.organizacion}</h3>
-              <p className="linea-puesto">{e.puesto}. {e.modalidad}</p>
+              <p className="linea-puesto">{e.puesto}</p>
               <p>{e.resumen}</p>
-              <ul>{e.logros.map((l) => <li key={l}>{l}</li>)}</ul>
+              <dl className="linea-tres">
+                <div><dt>El reto</dt><dd>{e.reto}</dd></div>
+                <div><dt>Cómo lo resolví</dt><dd>{e.solucion}</dd></div>
+                <div><dt>Qué aprendí</dt><dd>{e.aprendizaje}</dd></div>
+              </dl>
               <p className="tenue">{e.stack.join(', ')}</p>
             </div>
           </motion.article>

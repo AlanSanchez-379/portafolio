@@ -11,7 +11,7 @@ const ORDEN = ['liftcore', 'container-trading', 'bolsas-bajio', 'hantonio-jarami
 const MUESTRA = ORDEN.flatMap((id) => {
   const p = PROYECTOS.find((x) => x.id === id);
   const escritorio = p?.capturas?.find((c) => !c.movil);
-  // Sin capturas públicas (Container), la laptop muestra el diagrama del sistema
+  // Si un sistema no tiene capturas, la laptop muestra el diagrama del sistema
   return p ? [{ p, escritorio, movil: p.capturas?.find((c) => c.movil) }] : [];
 });
 const SEGUNDOS = 4.5;

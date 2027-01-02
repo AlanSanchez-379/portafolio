@@ -16,7 +16,7 @@ export const PROYECTOS: ProjectItem[] = [
     id: 'bolsas-bajio',
     repoName: 'BolsasMochilasyArtesaniasBajio',
     titulo: 'Bolsas, Mochilas y Artesanías Bajío',
-    subtitulo: 'PWA e-commerce para venta al mayoreo y menudeo',
+    subtitulo: 'Tienda en línea con precio de menudeo y mayoreo',
     categoria: 'PWAs y E-commerce',
     visibilidad: 'publico',
     estado: 'En producción',
@@ -63,8 +63,10 @@ export const PROYECTOS: ProjectItem[] = [
     paraQuien:
       'Comercios y fabricantes regionales que venden artesanías, bolsas y mochilas tanto por pieza (menudeo) como por volumen (mayoreo).',
     problema:
-      'Vender en dos esquemas de precio desde un catálogo en papel o mensajes sueltos genera errores en totales, descontrol de pedidos y fricción al comprar desde el celular.',
+      'Vender por pieza y por mayoreo con catálogo en papel y mensajes sueltos provoca totales equivocados y pedidos sin control.',
     comoSeResolvio:
+      'Una tienda en línea que aplica sola el precio según la cantidad, cobra, cotiza el envío y también registra las ventas del local.',
+    comoEstaHecho:
       'Armé una PWA ligera (JavaScript vanilla + ES Modules + Tailwind CLI) conectada a una API REST en Flask sobre PostgreSQL/Supabase, con pagos en línea por Stripe, cotización de envíos con Skydropx y punto de venta para el local.',
     solucionPasos: [
       'Backend modular con Flask Blueprints: catalog, auth, cart, checkout, orders, admin y pos_access.',
@@ -98,7 +100,7 @@ export const PROYECTOS: ProjectItem[] = [
   {
     id: 'liftcore',
     titulo: 'LiftCore',
-    subtitulo: 'Plataforma SaaS para entrenadores personales y seguimiento físico',
+    subtitulo: 'Seguimiento de alumnos para entrenadores personales',
     categoria: 'Sistemas B2B',
     visibilidad: 'privado',
     estado: 'v1.0 en camino a producción',
@@ -144,8 +146,10 @@ export const PROYECTOS: ProjectItem[] = [
     paraQuien:
       'Entrenadores personales y coaches que gestionan múltiples alumnos y necesitan llevar rutinas, nutrición y evolución física en un solo lugar.',
     problema:
-      'El control de clientes repartido entre chats, hojas sueltas y fotos dificulta detectar estancamientos, dar seguimiento nutricional y recordar citas de evaluación.',
+      'El entrenador lleva a sus alumnos entre chats, hojas y fotos, y es difícil notar quién se estancó o dejó de reportarse.',
     comoSeResolvio:
+      'Un expediente por alumno con rutina, alimentación, citas y fotos. El sistema avisa a quién atender: dolor, peso contra su objetivo o dos semanas sin reporte.',
+    comoEstaHecho:
       'Desarrollé un producto propio con Flask y Supabase enfocado en confiabilidad y seguridad: expedientes de clientes, rutinas, planes nutricionales, composición corporal, alertas automáticas y suite exhaustiva de pruebas.',
     solucionPasos: [
       'Gestión centralizada de alumnos con rutinas y planes nutricionales.',
@@ -177,7 +181,7 @@ export const PROYECTOS: ProjectItem[] = [
   {
     id: 'container-trading',
     titulo: 'Container Trading Co.',
-    subtitulo: 'Plataforma B2B multiempresa de cotizaciones, pedidos y cartera',
+    subtitulo: 'Cotizaciones, pedidos y cobranza para vender a otras empresas',
     categoria: 'Sistemas B2B',
     visibilidad: 'privado',
     estado: 'En línea desde diciembre de 2026, con mejoras continuas',
@@ -222,8 +226,10 @@ export const PROYECTOS: ProjectItem[] = [
     paraQuien:
       'Operación comercial B2B y sus clientes empresariales que requieren un portal privado para cotizar, dar seguimiento a pedidos y consultar facturación.',
     problema:
-      'Las cotizaciones, contrapropuestas, estatus de pedidos y pagos por parcialidades necesitaban control centralizado y aislamiento estricto para que ninguna empresa vea datos de otra.',
+      'Hacía falta un solo lugar para las cotizaciones, los cambios que pide el cliente, los pedidos y los pagos en parcialidades.',
     comoSeResolvio:
+      'El cliente arma su pedido, recibe la cotización, pide cambios y la acepta en línea. La empresa ve qué falta cotizar, qué falta entregar y quién debe.',
+    comoEstaHecho:
       'Construí una aplicación multiempresa donde toda la autorización y las reglas de negocio viven en PostgreSQL (Row Level Security + funciones SQL), respaldadas por pruebas de aislamiento en CI.',
     solucionPasos: [
       'Catálogo que se consulta sin iniciar sesión y portal propio para cada cliente.',
@@ -259,7 +265,7 @@ export const PROYECTOS: ProjectItem[] = [
     id: 'hantonio-jaramillo',
     repoName: 'Sistema Hantonio Jaramillo',
     titulo: 'Hantonio Jaramillo — Sastrería a la medida',
-    subtitulo: 'PWA para órdenes, medidas y cobranza de trajes a la medida',
+    subtitulo: 'Órdenes, medidas y cobranza de trajes a la medida',
     categoria: 'Sistemas B2B',
     visibilidad: 'cliente',
     estado: 'Proyecto de estadías',
@@ -307,8 +313,10 @@ export const PROYECTOS: ProjectItem[] = [
     paraQuien:
       'Una sastrería de trajes a la medida, con personal administrativo y de taller en distintas sucursales.',
     problema:
-      'Clientes, medidas, pedidos y costos se llevaban en hojas de Excel: había datos duplicados, errores al capturar medidas y ninguna forma de saber en qué etapa iba cada traje.',
+      'Medidas, pedidos y costos estaban en hojas de Excel: datos repetidos, errores al capturar y nadie sabía en qué etapa iba cada traje.',
     comoSeResolvio:
+      'Una sola orden por traje: se elige cada detalle con imágenes, se guardan las medidas y se ve la etapa, lo abonado y lo que falta por cobrar.',
+    comoEstaHecho:
       'Construimos una PWA en React conectada a una API en ASP.NET Core (.NET 9) con SQL Server. La orden se arma eligiendo cada detalle con imágenes y reúne medidas, estatus, abonos y saldo.',
     solucionPasos: [
       'Una sola orden para saco, pantalón, chaleco, camisa y zapatos, cada uno con sus propias especificaciones.',
@@ -340,7 +348,7 @@ export const PROYECTOS: ProjectItem[] = [
   {
     id: 'tickets-operaciones',
     titulo: 'Plataforma de Tickets Multi-departamento',
-    subtitulo: 'Solicitudes de flotilla y de capital humano con acceso por QR',
+    subtitulo: 'Solicitudes de vehículos y de capital humano con un código QR',
     categoria: 'Dashboards y BI',
     visibilidad: 'interno',
     estado: 'Trabajo interno concluido',
@@ -377,8 +385,10 @@ export const PROYECTOS: ProjectItem[] = [
     paraQuien:
       'Colaboradores que piden un vehículo, reportan una falla o hacen una solicitud a capital humano, y los administradores que les dan seguimiento.',
     problema:
-      'Las solicitudes y los reportes de la flotilla no tenían un solo lugar donde registrarse, clasificarse y medirse.',
+      'Pedir un vehículo, reportar una falla o hacer una solicitud de personal no tenía un solo lugar, y no se podía medir qué seguía pendiente.',
     comoSeResolvio:
+      'El colaborador escanea un QR y llena su solicitud. Cada departamento la recibe en su tablero, le da seguimiento y consulta el historial de cada vehículo.',
+    comoEstaHecho:
       'Una API en Flask con Supabase donde cada departamento es un sistema aislado, con su propio panel, PIN y tipos de solicitud. El personal entra con un código QR.',
     solucionPasos: [
       'Primera versión con lectura de QR por vehículo y registro en Google Sheets.',
@@ -402,7 +412,7 @@ export const PROYECTOS: ProjectItem[] = [
   {
     id: 'control-maestro-flota',
     titulo: 'Control Maestro de Flota (prototipo)',
-    subtitulo: 'Velocidad, mantenimiento, siniestros y ubicación en un solo tablero',
+    subtitulo: 'Qué unidades exceden la velocidad, necesitan servicio o dejaron de reportar',
     categoria: 'Dashboards y BI',
     visibilidad: 'prototipo',
     estado: 'Prototipo con datos simulados',
@@ -449,8 +459,10 @@ export const PROYECTOS: ProjectItem[] = [
     paraQuien:
       'Responsables de flotilla que hoy revisan el ERP, el GPS y los reportes de siniestros por separado.',
     problema:
-      'Con los datos repartidos, es difícil saber qué unidades exceden la velocidad, cuáles necesitan servicio, quién fue responsable de un siniestro y cuáles están fuera de alcance.',
+      'El ERP, el GPS y los siniestros se revisan por separado, y cuesta saber qué unidad necesita servicio, quién excede la velocidad o cuál dejó de reportar.',
     comoSeResolvio:
+      'Un tablero junta todo por unidad, marca lo urgente y sugiere el ticket de mantenimiento. Es una propuesta con datos simulados.',
+    comoEstaHecho:
       'Un proceso en Python cruza por placa las unidades y servicios de Odoo, la velocidad y posición del GPS y los siniestros de Tickets. Con eso arma un tablero que se puede filtrar y abrir por unidad.',
     solucionPasos: [
       'Conector de lectura para los modelos de flotilla de Odoo por XML-RPC.',
@@ -484,7 +496,7 @@ export const PROYECTOS: ProjectItem[] = [
     id: 'verum',
     repoName: 'VERUM',
     titulo: 'VERUM — Finanzas Personales y de Negocio',
-    subtitulo: 'Aplicación financiera en C# / .NET 9 con Clean Architecture',
+    subtitulo: 'El dinero personal y el del negocio, cada uno por su lado',
     categoria: 'Finanzas y .NET',
     visibilidad: 'publico',
     estado: 'Repositorio público',
@@ -524,8 +536,10 @@ export const PROYECTOS: ProjectItem[] = [
     paraQuien:
       'Personas y pequeños emprendedores que desean controlar tanto sus finanzas personales como las operaciones financieras de un negocio en una misma herramienta.',
     problema:
-      'Mezclar gastos personales con ventas, costos, cuentas por cobrar y deudas de un negocio complica saber cuánto dinero realmente se gana y cuánto se debe.',
+      'Cuando los gastos personales se mezclan con las ventas y deudas del negocio, no se sabe cuánto se gana ni cuánto se debe.',
     comoSeResolvio:
+      'Una aplicación que separa ambas cosas, muestra cuánto se puede gastar y cuenta las ventas a crédito solo cuando se cobran.',
+    comoEstaHecho:
       'Estructuré una solución en .NET 9 separada en capas (Domain, Application, Infrastructure, Shared, Web y Tests), modelando 20 entidades de dominio claras para finanzas personales y empresariales.',
     solucionPasos: [
       'Separación estricta de dominio, casos de uso, infraestructura y capa web.',
@@ -559,7 +573,7 @@ export const PROYECTOS: ProjectItem[] = [
     id: 'dashboard-gerencia-operaciones',
     repoName: 'DashboardGerenciaOperaciones',
     titulo: 'Dashboard de Gerencia de Operaciones',
-    subtitulo: 'Panel de Business Intelligence descentralizado sobre Google Sheets',
+    subtitulo: 'El avance de todos los planes de trabajo en una pantalla',
     categoria: 'Dashboards y BI',
     visibilidad: 'publico',
     estado: 'Código público',
@@ -589,8 +603,10 @@ export const PROYECTOS: ProjectItem[] = [
     paraQuien:
       'Gerencias y equipos de operaciones que administran planes de trabajo en distintas hojas de cálculo de Google Drive y necesitan visibilidad consolidada.',
     problema:
-      'Consolidar indicadores de varios planes separados obligaba a cruzar archivos a mano, requería permisos cruzados delicados y retrasaba la toma de decisiones.',
+      'Para saber cómo iban los planes de trabajo había que abrir varias hojas de cálculo y juntar los números a mano.',
     comoSeResolvio:
+      'Un tablero lee cada hoja y muestra el avance general y los próximos hitos. Cada equipo sigue trabajando en su propia hoja.',
+    comoEstaHecho:
       'Diseñé una arquitectura descentralizada: cada Google Sheet tiene su propio script JSON (Google Apps Script) y un frontend estático ligero en Vercel consulta las fuentes y consolida los KPIs en el navegador.',
     solucionPasos: [
       'Cada plan conserva su propia hoja y su Web App en Apps Script (Code.gs).',
@@ -622,8 +638,8 @@ export const PROYECTOS: ProjectItem[] = [
   {
     id: 'pwa-veo',
     repoName: 'PwaVeo',
-    titulo: 'Veo Web — E‑commerce con Angular + Flask',
-    subtitulo: 'Plataforma completa con 11 módulos de API REST y dashboard de ventas',
+    titulo: 'Veo Web — Tienda en línea',
+    subtitulo: 'Tienda en línea con inventario y panel de ventas',
     categoria: 'PWAs y E-commerce',
     visibilidad: 'publico',
     estado: 'Repositorio público',
@@ -644,8 +660,10 @@ export const PROYECTOS: ProjectItem[] = [
     paraQuien:
       'Negocio comercial (empresa Veo) que requería tanto tienda en línea para clientes como control administrativo de inventario, reseñas y ventas.',
     problema:
-      'Centralizar la operación comercial de punta a punta: desde la publicación del catálogo y carrito hasta stock, órdenes, reseñas y panel de métricas.',
+      'Un negocio que vende en línea necesita ver ventas, pedidos e inventario juntos, sin una herramienta para cada cosa.',
     comoSeResolvio:
+      'Una tienda donde el cliente elige color y talla y hace su pedido, y un panel donde el negocio ve sus ventas, pedidos e insumos por agotarse.',
+    comoEstaHecho:
       'Construí una arquitectura separada con frontend en Angular y backend en Flask con 11 archivos de rutas dedicados por dominio y pruebas de conexión a TiDB.',
     solucionPasos: [
       'API modularizada en rutas: autenticación, catálogo, carrito, checkout, clientes, órdenes, productos, reseñas, ventas, stock y dashboard.',
@@ -675,8 +693,8 @@ export const PROYECTOS: ProjectItem[] = [
   {
     id: 'veo-flutter',
     repoName: 'veoFlutter',
-    titulo: 'Veo Flutter — App Móvil / PWA de E‑commerce',
-    subtitulo: 'Cliente multiplataforma en Flutter conectado a API en Flask',
+    titulo: 'Veo Flutter — App de la tienda',
+    subtitulo: 'La tienda Veo como app para el celular',
     categoria: 'PWAs y E-commerce',
     visibilidad: 'publico',
     estado: 'Repositorio público',
@@ -697,8 +715,10 @@ export const PROYECTOS: ProjectItem[] = [
     paraQuien:
       'Clientes de una tienda que prefieren explorar productos, hacer checkout y rastrear envíos desde una experiencia móvil nativa o instalable.',
     problema:
-      'Ofrecer una experiencia de compra ágil en celular con manejo limpio de estado, modelos de pedido y seguimiento de envíos consumiendo una API central.',
+      'Desde el celular, el cliente quiere ver productos, comprar y saber cómo va su pedido sin dar tantas vueltas.',
     comoSeResolvio:
+      'Una app que se instala en el celular, con galería, carrito y seguimiento del pedido.',
+    comoEstaHecho:
       'Separé la aplicación en un frontend Flutter estructurado por models, providers, services, screens y widgets, y un backend independiente en Flask.',
     solucionPasos: [
       'Modelos tipados en Dart: product, user, item_checkout, pedido y envio.',

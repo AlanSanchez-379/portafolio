@@ -72,7 +72,7 @@ export function PrintCV() {
                 <strong>Para quién:</strong> {p.paraQuien}
               </p>
               <p className="text-slate-700">
-                <strong>Solución:</strong> {p.comoSeResolvio}
+                <strong>Solución:</strong> {p.comoEstaHecho}
               </p>
               {p.githubUrl && <p className="text-[10px] text-slate-500">{p.githubUrl}</p>}
             </div>

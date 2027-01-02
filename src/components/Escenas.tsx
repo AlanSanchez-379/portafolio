@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion';
-import { ArrowRight, ExternalLink, Github, Lock } from 'lucide-react';
+import { ArrowRight, ExternalLink, Github, ListFilter, Lock } from 'lucide-react';
 import { PROYECTOS } from '../data/proyectos';
 import { varsDe } from '../data/temas';
 import type { ProjectCategory, ProjectItem } from '../types';
@@ -8,6 +8,7 @@ import { ArchitectureFlow } from './ArchitectureFlow';
 import { Dispositivo, Inclinable } from './Dispositivo';
 
 const CATEGORIAS: ProjectCategory[] = ['Todos', 'Sistemas B2B', 'PWAs y E-commerce', 'Dashboards y BI', 'Finanzas y .NET'];
+const cuantos = (c: ProjectCategory) => (c === 'Todos' ? PROYECTOS.length : PROYECTOS.filter((p) => p.categoria === c).length);
 const APILADO = '(min-width: 1000px) and (min-height: 700px)';
 
 export const ETIQUETA = {
@@ -38,14 +39,20 @@ export function Escenas({ abrir }: { abrir: (id: string) => void }) {
     <section id="proyectos">
       <div className="franja">
         <h2 className="titular">{PROYECTOS.length} sistemas y el problema que resuelve cada uno</h2>
-        <div className="filtros" role="group" aria-label="Filtrar por tipo">
+        <p id="filtros-titulo" className="filtros-titulo">
+          <ListFilter size={22} aria-hidden="true" /> Filtra por tipo de sistema
+        </p>
+        <div className="filtros" role="group" aria-labelledby="filtros-titulo">
           {CATEGORIAS.map((c) => (
             <button key={c} onClick={() => setCat(c)} aria-pressed={cat === c}>
               {cat === c && <motion.span layoutId="filtro" className="filtro-activo" transition={{ type: 'spring', stiffness: 400, damping: 34 }} />}
-              <span>{c}</span>
+              <span>{c} <small>{cuantos(c)}</small></span>
             </button>
           ))}
         </div>
+        <p className="filtros-cuenta" aria-live="polite">
+          {cat === 'Todos' ? `Se muestran los ${lista.length} sistemas.` : `${lista.length} de ${PROYECTOS.length} en ${cat}.`} Toca uno para ir a él.
+        </p>
         <ol className="indice">
           <AnimatePresence mode="popLayout" initial={false}>
             {lista.map((p, i) => (
@@ -130,7 +137,7 @@ function Escena({ p, i, total, avance, abrir }: EscenaProps) {
               <strong>El problema.</strong> {p.problema}
             </p>
           </Linea>
-          <Linea soloAncha>
+          <Linea>
             <p>
               <strong>Cómo se resolvió.</strong> {p.comoSeResolvio}
             </p>
@@ -183,9 +190,9 @@ function Escena({ p, i, total, avance, abrir }: EscenaProps) {
   );
 }
 
-function Linea({ children, soloAncha }: { children: React.ReactNode; soloAncha?: boolean }) {
+function Linea({ children }: { children: React.ReactNode }) {
   return (
-    <motion.div className={soloAncha ? 'solo-ancha' : undefined} variants={{ fuera: { opacity: 0, y: 34 }, dentro: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } } }}>
+    <motion.div variants={{ fuera: { opacity: 0, y: 34 }, dentro: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } } }}>
       {children}
     </motion.div>
   );

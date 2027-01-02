@@ -93,6 +93,13 @@ export function ProjectModal({ project, onClose, onPrev, onNext }: ProjectModalP
                   <section><h3>Cómo se resolvió</h3><p>{project.comoSeResolvio}</p></section>
                 </div>
 
+                <section className="caso-tecnico">
+                  <h3 className="caso-h">La parte técnica</h3>
+                  <p>{project.comoEstaHecho}</p>
+                  {!!project.capturas?.length && <ArchitectureFlow steps={project.arquitectura} />}
+                  <p className="tenue">{project.stack.join(', ')}</p>
+                </section>
+
                 {project.retos && (
                   <section>
                     <h3 className="caso-h">Problemas que resolví</h3>
@@ -107,15 +114,10 @@ export function ProjectModal({ project, onClose, onPrev, onNext }: ProjectModalP
                   </section>
                 )}
 
-                {!!project.capturas?.length && (
-                  <section><h3 className="caso-h">Cómo viajan los datos</h3><ArchitectureFlow steps={project.arquitectura} /></section>
-                )}
-
                 <div className="caso-dos">
                   <section><h3 className="caso-h">Lo que incluye</h3><ul>{project.solucionPasos.map((s) => <li key={s}>{s}</li>)}</ul></section>
                   <section><h3 className="caso-h">Comprobado</h3><ul>{project.hechosVerificados.map((s) => <li key={s}>{s}</li>)}</ul></section>
                 </div>
-                <p className="tenue">{project.stack.join(', ')}</p>
               </motion.div>
             </div>
 

@@ -45,10 +45,12 @@ export interface ProjectItem {
   equipo?: string;
   /** Opcional: ruta en public/clips/<archivo>.mp4 cuando grabes un video real */
   clipUrl?: string;
-  /** Resumen en 3 pilares solicitados para reclutamiento */
+  /** Resumen en palabras de operación; lo técnico va en comoEstaHecho, dentro del caso */
   paraQuien: string;
   problema: string;
   comoSeResolvio: string;
+  /** Explicación técnica: solo sale dentro del caso y en el CV impreso */
+  comoEstaHecho: string;
   solucionPasos: string[];
   arquitectura: ArchitectureStep[];
   modulos: string[];
@@ -64,6 +66,10 @@ export interface ExperienceItem {
   organizacion: string;
   modalidad: string;
   resumen: string;
+  reto: string;
+  solucion: string;
+  aprendizaje: string;
+  /** Solo salen en el CV impreso */
   logros: string[];
   stack: string[];
 }

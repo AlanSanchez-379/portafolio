@@ -44,8 +44,12 @@ export const EXPERIENCIA: ExperienceItem[] = [
     puesto: 'Desarrollador Principal Full-Stack',
     organizacion: 'Container Trading Co. (Cliente Freelance)',
     modalidad: 'Remoto · Proyecto B2B',
-    resumen:
-      'Diseño y desarrollo de una plataforma B2B multiempresa para operación comercial: catálogo digital, cotizaciones versionadas en PDF, pedidos, facturación y cartera.',
+    resumen: 'Plataforma para cotizar, dar seguimiento a pedidos y cobrar a clientes empresariales.',
+    reto: 'Muchos clientes entran al mismo portal y ninguno debe ver los datos de otro ni los costos de la empresa.',
+    solucion:
+      'Puse los permisos dentro de la base de datos (PostgreSQL con RLS) y pruebas SQL que intentan cruzar información entre cuentas en cada cambio.',
+    aprendizaje:
+      'La seguridad no puede depender de la pantalla. Si la regla vive en la base, un descuido en el código no expone datos.',
     logros: [
       'Implementé autorización y aislamiento multiempresa directamente en PostgreSQL con Row Level Security (RLS) y funciones de negocio.',
       'Configuré pruebas SQL de aislamiento entre empresas e integración continua (CI) para evitar regresiones de acceso.',
@@ -58,8 +62,12 @@ export const EXPERIENCIA: ExperienceItem[] = [
     puesto: 'Creador y Desarrollador Full-Stack',
     organizacion: 'LiftCore (Producto propio)',
     modalidad: 'SaaS vertical para entrenadores',
-    resumen:
-      'Plataforma integral para entrenadores personales: gestión de clientes, rutinas, planes nutricionales, citas con composición corporal, alertas automáticas y seguimiento visual.',
+    resumen: 'Producto propio para que un entrenador lleve a sus alumnos en un solo lugar.',
+    reto: 'Se guardan datos delicados, como lesiones y fotos, y había que probar todo sin usar información real.',
+    solucion:
+      'Hice una base simulada en memoria: 500 pruebas corren en segundos, con 98 % de cobertura. Las fotos se abren solo con ligas firmadas.',
+    aprendizaje:
+      'Las pruebas dan confianza para cambiar cosas. También hay que planear qué ve el usuario cuando un servicio se cae.',
     logros: [
       '500 pruebas automatizadas de backend con 98 % de cobertura mediante pytest.',
       'Recorridos de punta a punta en navegador con Playwright y revisión de seguridad basada en OWASP Top 10.',
@@ -72,8 +80,12 @@ export const EXPERIENCIA: ExperienceItem[] = [
     puesto: 'Desarrollador de Herramientas de Operaciones',
     organizacion: 'Área de Operaciones (Trabajo interno)',
     modalidad: 'León, Guanajuato',
-    resumen:
-      'Transformé procesos manuales y múltiples hojas de cálculo en dashboards de KPIs, seguimiento de planes de trabajo y automatizaciones con reportes en tiempo real.',
+    resumen: 'Pasé reportes y solicitudes que se llevaban a mano a tableros y a un sistema de tickets.',
+    reto: 'La información estaba en hojas separadas y el tablero se trababa en los teléfonos y laptops viejos de la empresa.',
+    solucion:
+      'Cada hoja entrega sus datos con Google Apps Script y, si una falla, las demás siguen. En los tickets dejé los estilos en un CSS ya compilado de 28 KB.',
+    aprendizaje:
+      'Hay que probar en el equipo que la gente usa todos los días, no solo en el mío.',
     logros: [
       'Arquitectura descentralizada con Google Apps Script exponiendo cada plan como endpoint JSON independiente.',
       'Plataforma de tickets para flotilla y capital humano con Flask, Supabase y acceso por QR.',
@@ -86,8 +98,12 @@ export const EXPERIENCIA: ExperienceItem[] = [
     puesto: 'Desarrollador Full-Stack Freelance',
     organizacion: 'Proyectos propios y clientes locales',
     modalidad: 'León, Guanajuato',
-    resumen:
-      'Tienda en línea en producción con pagos y envíos (en equipo), sistema de finanzas personales y de negocio en .NET 9 y proyectos universitarios con Angular y Flutter.',
+    resumen: 'Tienda en línea en operación, sistema para una sastrería y una aplicación de finanzas.',
+    reto: 'Cada negocio tiene sus reglas: mayoreo por línea de producto, envíos fuera de México o trajes con decenas de detalles.',
+    solucion:
+      'Flask con Stripe y Skydropx en la tienda; React, .NET 9 y SQL Server en la sastrería, en equipo de 3. Pasé al servidor permisos que solo se revisaban en pantalla.',
+    aprendizaje:
+      'Primero hay que entender cómo trabaja el negocio y después programar. Y todo permiso se valida en el servidor.',
     logros: [
       'Tienda bolsasdelbajio.com: pagos con Stripe, envíos con Skydropx, mayoreo y punto de venta.',
       'Estadías de ingeniería: PWA de órdenes y medidas para la sastrería Hantonio Jaramillo, con React, .NET 9 y SQL Server (equipo de 3).',
